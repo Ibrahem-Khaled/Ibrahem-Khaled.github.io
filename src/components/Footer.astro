@@ -11,49 +11,82 @@ const prefix = lang === 'ar' ? '/ar' : ''
 const year = new Date().getFullYear()
 ---
 
-<footer class="mt-24 border-t border-ink bg-paper-alt/60">
-  <div class="container-swiss py-14">
-    <div class="grid gap-10 md:grid-cols-12">
+<footer class="surface-dark grain mt-24 text-paper">
+  <div class="container-swiss">
+    <!-- Closing CTA -->
+    <div class="grid gap-8 border-b border-night-rule py-14 md:grid-cols-12 md:items-end md:py-16">
+      <div class="md:col-span-7">
+        <p class="meta-label text-gold">
+          {lang === 'en' ? 'Open for senior remote roles & select builds' : 'متاح لوظائف Senior عن بُعد ومشاريع مختارة'}
+        </p>
+        <h2 class="mt-4 max-w-xl text-3xl font-semibold tracking-tight text-paper sm:text-4xl lg:text-5xl">
+          {lang === 'en' ? (
+            <>Let's build something <span class="text-gradient">worth shipping</span>.</>
+          ) : (
+            <>لنبنِ شيئاً <span class="text-gradient">يستحق الإطلاق</span>.</>
+          )}
+        </h2>
+      </div>
+      <div class="flex flex-wrap gap-3 md:col-span-5 md:justify-end">
+        <a href={`mailto:${PROFILE.email}`} class="btn-primary">
+          {lang === 'en' ? 'Email me' : 'راسلني'}
+          <span aria-hidden="true">↗</span>
+        </a>
+        <a href={PROFILE.whatsapp} target="_blank" rel="noopener noreferrer" class="btn-ghost-dark">
+          WhatsApp
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Columns -->
+    <div class="grid gap-10 py-12 md:grid-cols-12">
       <!-- Identity -->
       <div class="md:col-span-5">
-        <p class="font-semibold text-ink">{PROFILE.name[lang]}</p>
-        <p class="mt-2 max-w-sm text-sm leading-relaxed text-ink-muted">
+        <div class="flex items-center gap-3">
+          <span class="grid h-9 w-9 place-items-center rounded-lg bg-gradient-to-br from-gold via-accent to-accent-dark text-xs font-bold text-night">
+            IK
+          </span>
+          <p class="font-semibold text-paper">{PROFILE.name[lang]}</p>
+        </div>
+        <p class="mt-4 max-w-sm text-sm leading-relaxed text-paper/65">
           {PROFILE.positioning[lang]}
         </p>
-        <p class="mt-4 font-mono text-xs text-ink-muted">
+        <p class="mt-5 inline-flex items-center gap-2 rounded-full border border-paper/15 bg-paper/5 px-3 py-1.5 font-mono text-[11px] text-paper/60">
+          <span class="h-1.5 w-1.5 rounded-full bg-gold"></span>
           {PROFILE.location[lang]}
         </p>
       </div>
 
       <!-- Navigation -->
       <div class="md:col-span-3">
-        <p class="meta-label mb-3">{lang === 'en' ? 'Pages' : 'الصفحات'}</p>
-        <ul class="space-y-2 text-sm text-ink-soft">
-          <li><a href={withBase(`${prefix}/work/`)} class="hover:text-accent">{lang === 'en' ? 'Case Studies & Work' : 'دراسات الحالة والأعمال'}</a></li>
-          <li><a href={withBase(`${prefix}/hire/`)} class="hover:text-accent">{lang === 'en' ? 'Hire / Engagement' : 'التعاقد ونماذج العمل'}</a></li>
-          <li><a href={withBase(`${prefix}/about/`)} class="hover:text-accent">{lang === 'en' ? 'About & Experience' : 'المسار المهني والفريق'}</a></li>
-          <li><a href={withBase('/lab/')} class="hover:text-accent">{lang === 'en' ? 'Engineering Lab (3D)' : 'المختبر والتجارب'}</a></li>
+        <p class="meta-label mb-4 text-paper/65">{lang === 'en' ? 'Pages' : 'الصفحات'}</p>
+        <ul class="space-y-2.5 text-sm text-paper/65">
+          <li><a href={withBase(`${prefix}/work/`)} class="transition-colors hover:text-gold">{lang === 'en' ? 'Case Studies & Work' : 'دراسات الحالة والأعمال'}</a></li>
+          <li><a href={withBase(`${prefix}/hire/`)} class="transition-colors hover:text-gold">{lang === 'en' ? 'Hire / Engagement' : 'التعاقد ونماذج العمل'}</a></li>
+          <li><a href={withBase(`${prefix}/about/`)} class="transition-colors hover:text-gold">{lang === 'en' ? 'About & Experience' : 'المسار المهني والفريق'}</a></li>
+          <li><a href={withBase(`${prefix}/lab/`)} class="transition-colors hover:text-gold">{lang === 'en' ? 'Engineering Lab (3D)' : 'المختبر والتجارب'}</a></li>
         </ul>
       </div>
 
-      <!-- Direct Contact -->
+      <!-- Direct contact -->
       <div class="md:col-span-4">
-        <p class="meta-label mb-3">{lang === 'en' ? 'Direct Contact' : 'تواصل مباشر'}</p>
-        <ul class="space-y-2 text-sm text-ink-soft">
+        <p class="meta-label mb-4 text-paper/65">{lang === 'en' ? 'Direct Contact' : 'تواصل مباشر'}</p>
+        <ul class="space-y-2.5 text-sm text-paper/65">
           <li>
-            <a href={`mailto:${PROFILE.email}`} class="hover:text-accent" dir="ltr">
+            <a href={`mailto:${PROFILE.email}`} class="transition-colors hover:text-gold" dir="ltr">
               {PROFILE.email}
             </a>
           </li>
           <li>
-            <a href={PROFILE.whatsapp} target="_blank" rel="noopener noreferrer" class="hover:text-accent" dir="ltr">
+            <a href={PROFILE.whatsapp} target="_blank" rel="noopener noreferrer" class="transition-colors hover:text-gold" dir="ltr">
               WhatsApp · {PROFILE.phoneDisplay}
             </a>
           </li>
-          <li class="flex flex-wrap gap-4 pt-1 font-mono text-xs">
-            <a href={PROFILE.github} target="_blank" rel="noopener noreferrer" class="underline hover:text-accent">GitHub ↗</a>
-            <a href={PROFILE.linkedin} target="_blank" rel="noopener noreferrer" class="underline hover:text-accent">LinkedIn ↗</a>
-            <a href={withBase(PROFILE.cvPath)} download="Ibrahim_Khaled_CV.pdf" class="underline hover:text-accent">
+          <li class="flex flex-wrap gap-x-4 gap-y-2 pt-2 font-mono text-xs">
+            <a href={PROFILE.github} target="_blank" rel="noopener noreferrer" class="underline decoration-paper/25 underline-offset-4 transition-colors hover:text-gold">GitHub ↗</a>
+            <a href={PROFILE.linkedin} target="_blank" rel="noopener noreferrer" class="underline decoration-paper/25 underline-offset-4 transition-colors hover:text-gold">LinkedIn ↗</a>
+            <a href={withBase(PROFILE.cvPath)} download="Ibrahim_Khaled_CV.pdf" class="underline decoration-paper/25 underline-offset-4 transition-colors hover:text-gold">
               {lang === 'en' ? 'CV PDF ↓' : 'السيرة الذاتية ↓'}
             </a>
           </li>
@@ -61,9 +94,10 @@ const year = new Date().getFullYear()
       </div>
     </div>
 
-    <div class="mt-12 flex flex-col justify-between gap-2 border-t border-rule pt-6 font-mono text-xs text-ink-muted sm:flex-row">
-      <p>© {year} {PROFILE.name.en}. {lang === 'en' ? 'All data synced from one source.' : 'كافة البيانات متزامنة مع السيرة الذاتية.'}</p>
-      <p dir="ltr">Astro · MDX · Static HTML · Zero trackers</p>
+    <!-- Bottom bar -->
+    <div class="flex flex-col justify-between gap-2 border-t border-night-rule py-6 font-mono text-[11px] text-paper/65 sm:flex-row sm:items-center">
+      <p>© {year} {PROFILE.name[lang]}. {lang === 'en' ? 'All data synced from one source.' : 'كافة البيانات متزامنة مع السيرة الذاتية.'}</p>
+      <p>{lang === 'en' ? 'Astro · MDX · Static HTML · Zero trackers' : 'Astro · MDX · HTML ثابت · بدون تتبّع'}</p>
     </div>
   </div>
 </footer>

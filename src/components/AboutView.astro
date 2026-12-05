@@ -8,21 +8,25 @@ interface Props {
 
 const { lang } = Astro.props
 const prefix = lang === 'ar' ? '/ar' : ''
+const arrow = lang === 'en' ? '→' : '←'
 ---
 
 <section class="container-swiss pt-12 pb-16 md:pt-16">
   <!-- Intro + Portrait -->
-  <div class="grid gap-10 border-b border-ink pb-14 lg:grid-cols-12 lg:items-start">
+  <div class="grid gap-12 border-b border-rule pb-14 lg:grid-cols-12 lg:items-start">
     <div class="lg:col-span-8">
       <p class="meta-label">{lang === 'en' ? 'Background · 2021–2026' : 'الخلفية المهنية · 2021–2026'}</p>
-      <h1 class="mt-2 text-3xl font-semibold tracking-tight text-ink sm:text-5xl sm:leading-[1.1]">
+      <h1 class="mt-3 text-4xl font-semibold tracking-tight text-ink sm:text-6xl sm:leading-[1.02]">
         {PROFILE.name[lang]}
       </h1>
-      <p class="mt-2 font-mono text-sm text-accent">
-        {PROFILE.role[lang]} · {PROFILE.subtitle[lang]}
+      <p class="mt-4 inline-flex flex-wrap items-center gap-2 rounded-full border border-rule bg-paper-alt/70 px-4 py-1.5 font-mono text-xs text-accent-dark">
+        <span class="h-1.5 w-1.5 rounded-full bg-accent"></span>
+        {PROFILE.role[lang]}
+        <span class="text-ink-muted">·</span>
+        <span class="text-ink-soft">{PROFILE.subtitle[lang]}</span>
       </p>
 
-      <div class="mt-6 space-y-4 max-w-2xl text-base leading-relaxed text-ink-soft">
+      <div class="mt-7 max-w-2xl space-y-4 text-base leading-relaxed text-ink-soft">
         {lang === 'en' ? (
           <>
             <p>
@@ -44,102 +48,115 @@ const prefix = lang === 'ar' ? '/ar' : ''
         )}
       </div>
 
-      <div class="mt-7 flex flex-wrap gap-3">
+      <div class="mt-8 flex flex-wrap gap-3">
         <a href={withBase(PROFILE.cvPath)} download="Ibrahim_Khaled_CV.pdf" class="btn-primary">
-          {lang === 'en' ? 'Download Updated CV (PDF) ↓' : 'تحميل السيرة الذاتية المحدّثة (PDF) ↓'}
+          {lang === 'en' ? 'Download Updated CV' : 'تحميل السيرة الذاتية المحدّثة'} ↓
         </a>
         <a href={withBase(`${prefix}/hire/`)} class="btn-secondary">
-          {lang === 'en' ? 'Work With Me' : 'تعاقد معي'}
+          {lang === 'en' ? 'Work With Me' : 'تعاقد معي'} {arrow}
         </a>
       </div>
     </div>
 
     <div class="lg:col-span-4">
-      <figure class="mx-auto max-w-xs border border-ink bg-paper-alt p-2 lg:ms-auto lg:me-0">
-        <img
-          src={withBase('/images/team/ibrahim-khaled.webp')}
-          alt={PROFILE.name[lang]}
-          width={640}
-          height={800}
-          loading="eager"
-          decoding="async"
-          class="block aspect-4/5 w-full object-cover"
-        />
-        <figcaption class="px-1 pt-2 font-mono text-[11px] text-ink-muted">
-          {PROFILE.location[lang]}
-        </figcaption>
-      </figure>
+      <div class="relative mx-auto max-w-xs lg:ms-auto lg:me-0">
+        <div class="absolute -inset-3 rounded-[2rem] bg-gradient-to-br from-gold/30 via-accent/20 to-transparent blur-2xl" aria-hidden="true"></div>
+        <figure class="relative overflow-hidden rounded-[1.5rem] border border-rule bg-paper p-2">
+          <img
+            src={withBase('/images/team/ibrahim-khaled.webp')}
+            alt={PROFILE.name[lang]}
+            width={640}
+            height={800}
+            loading="eager"
+            decoding="async"
+            class="block aspect-4/5 w-full rounded-[1.1rem] object-cover"
+          />
+          <figcaption class="flex items-center justify-between gap-2 px-2 pt-2.5 pb-1 font-mono text-[10px] uppercase tracking-[0.12em] text-ink-muted">
+            <span>{PROFILE.name[lang]}</span>
+            <span>{lang === 'en' ? '5+ yrs' : '5+ سنوات'}</span>
+          </figcaption>
+        </figure>
+      </div>
     </div>
   </div>
 
-  <!-- Experience Timeline (Synced 1:1 with new CV) -->
+  <!-- Experience Timeline -->
   <div class="mt-16">
     <p class="meta-label">01 / {lang === 'en' ? 'Career Record' : 'السجل المهني'}</p>
-    <h2 class="mt-2 text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
+    <h2 class="mt-3 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
       {lang === 'en' ? 'Professional Experience' : 'الخبرة المهنية'}
     </h2>
 
-    <div class="mt-8 divide-y divide-rule border-t border-ink">
-      {EXPERIENCE_TIMELINE.map((item) => (
-        <div class="grid gap-4 py-8 lg:grid-cols-12">
-          <div class="lg:col-span-3">
-            <p class="font-mono text-xs font-medium text-accent">{item.period[lang]}</p>
-          </div>
-          <div class="lg:col-span-9">
-            <h3 class="text-lg font-semibold text-ink">{item.role[lang]}</h3>
-            <p class="mt-0.5 text-sm text-ink-muted">{item.org[lang]}</p>
-            <ul class="mt-4 space-y-2.5 text-sm leading-relaxed text-ink-soft">
-              {item.bullets.map((b) => (
-                <li class="flex gap-2.5">
-                  <span class="font-mono text-accent">—</span>
-                  <span>{b[lang]}</span>
-                </li>
-              ))}
-            </ul>
-            <div class="mt-4 flex flex-wrap gap-1.5">
-              {item.tags.map((tag) => (
-                <span class="chip">{tag}</span>
-              ))}
+    <div class="relative mt-10">
+      <span class="absolute inset-y-4 start-[7px] w-px bg-rule" aria-hidden="true"></span>
+      <div class="space-y-6">
+        {EXPERIENCE_TIMELINE.map((item) => (
+          <div class="relative ps-8 md:ps-10">
+            <span class="absolute start-0 top-7 h-4 w-4 rounded-full border-2 border-paper bg-accent shadow-[0_0_0_3px_rgba(234,88,12,0.16)]" aria-hidden="true"></span>
+            <div class="reveal rounded-[1.5rem] border border-rule bg-paper p-5 transition-colors duration-300 hover:border-accent/40 sm:p-6">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <span class="chip chip-accent">{item.period[lang]}</span>
+                <span class="text-xs text-ink-muted">{item.org[lang]}</span>
+              </div>
+              <h3 class="mt-3 text-lg font-semibold text-ink">{item.role[lang]}</h3>
+              <ul class="mt-4 space-y-2.5 text-sm leading-relaxed text-ink-soft">
+                {item.bullets.map((b) => (
+                  <li class="flex gap-2.5">
+                    <span class="mt-2 h-1 w-1 shrink-0 rounded-full bg-accent" aria-hidden="true"></span>
+                    <span>{b[lang]}</span>
+                  </li>
+                ))}
+              </ul>
+              <div class="mt-4 flex flex-wrap gap-1.5">
+                {item.tags.map((tag) => (
+                  <span class="chip">{tag}</span>
+                ))}
+              </div>
             </div>
           </div>
-        </div>
-      ))}
+        ))}
+      </div>
     </div>
   </div>
 
   <!-- Education & Training -->
   <div class="mt-16 border-t border-rule pt-14">
     <p class="meta-label">02 / {lang === 'en' ? 'Credentials' : 'التعليم والشهادات'}</p>
-    <h2 class="mt-2 text-2xl font-semibold tracking-tight text-ink">
+    <h2 class="mt-3 text-3xl font-semibold tracking-tight text-ink">
       {lang === 'en' ? 'Education & Professional Training' : 'التعليم والتدريب المهني'}
     </h2>
-    <ul class="mt-6 divide-y divide-rule border-y border-rule">
-      {EDUCATION.map((edu) => (
-        <li class="py-4 text-sm text-ink-soft">{edu[lang]}</li>
+    <div class="mt-7 grid gap-3 md:grid-cols-2">
+      {EDUCATION.map((edu, i) => (
+        <div class="flex items-start gap-4 rounded-2xl border border-rule bg-paper p-4 transition-colors hover:border-accent/40">
+          <span class="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-accent-tint font-mono text-[11px] font-semibold text-accent-dark">
+            {String(i + 1).padStart(2, '0')}
+          </span>
+          <p class="text-sm leading-relaxed text-ink-soft">{edu[lang]}</p>
+        </div>
       ))}
-    </ul>
-    <p class="mt-4 font-mono text-xs text-ink-muted">
+    </div>
+    <p class="mt-5 inline-flex rounded-full border border-rule bg-paper-alt/60 px-4 py-1.5 font-mono text-[11px] text-ink-muted">
       {lang === 'en'
         ? 'Languages: Arabic (Native) · English (Professional Working Proficiency)'
         : 'اللغات: العربية (لغة أم) · الإنجليزية (إجادة مهنية للعمل عن بُعد)'}
     </p>
   </div>
 
-  <!-- Collaborators (Ibrahim + Ali Salem) -->
+  <!-- Collaborators -->
   <div class="mt-16 border-t border-rule pt-14">
     <p class="meta-label">03 / {lang === 'en' ? 'Design + Engineering Partnership' : 'شراكة التصميم والهندسة'}</p>
-    <h2 class="mt-2 text-2xl font-semibold tracking-tight text-ink">
+    <h2 class="mt-3 text-3xl font-semibold tracking-tight text-ink">
       {lang === 'en' ? 'Core Collaborators' : 'فريق التنفيذ والتعاون'}
     </h2>
-    <p class="mt-2 max-w-2xl text-sm text-ink-muted">
+    <p class="mt-3 max-w-2xl text-sm leading-relaxed text-ink-muted">
       {lang === 'en'
         ? 'When a client needs both dedicated Figma product design and full-stack engineering under one roof, I collaborate directly with Ali Salem.'
         : 'عندما يحتاج المشروع تصميم تجربة مستخدم كاملة على Figma إلى جانب التطوير البرمجي، أعمل بشراكة مباشرة مع علي سالم.'}
     </p>
 
-    <div class="mt-8 grid gap-6 md:grid-cols-2">
+    <div class="mt-8 grid gap-5 md:grid-cols-2">
       {COLLABORATORS.map((person) => (
-        <article class="grid gap-5 border border-ink bg-paper-alt/50 p-5 sm:grid-cols-12 sm:items-start">
+        <article class="reveal grid gap-5 rounded-[1.5rem] border border-rule bg-paper p-5 transition-colors duration-300 hover:border-accent/40 sm:grid-cols-12 sm:items-start">
           <div class="sm:col-span-4">
             <img
               src={withBase(person.photo)}
@@ -148,17 +165,17 @@ const prefix = lang === 'ar' ? '/ar' : ''
               height={800}
               loading="eager"
               decoding="sync"
-              class="block aspect-4/5 w-full border border-rule object-cover"
+              class="block aspect-4/5 w-full rounded-xl border border-rule object-cover"
             />
           </div>
           <div class="sm:col-span-8">
             <h3 class="text-lg font-semibold text-ink">{person.name[lang]}</h3>
-            <p class="mt-0.5 font-mono text-xs text-accent">{person.role[lang]}</p>
+            <p class="mt-1 font-mono text-[11px] text-accent-dark">{person.role[lang]}</p>
             <p class="mt-3 text-sm leading-relaxed text-ink-soft">{person.bio[lang]}</p>
             {person.links.length > 0 && (
               <div class="mt-4 flex flex-wrap gap-4 font-mono text-xs">
                 {person.links.map((l) => (
-                  <a href={l.href} target="_blank" rel="noopener noreferrer" class="underline hover:text-accent">
+                  <a href={l.href} target="_blank" rel="noopener noreferrer" class="underline decoration-rule underline-offset-4 transition-colors hover:text-accent hover:decoration-accent">
                     {l.label} ↗
                   </a>
                 ))}

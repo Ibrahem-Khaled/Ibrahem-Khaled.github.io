@@ -1,7 +1,7 @@
 ---
 import { getCollection } from 'astro:content'
 import { WORK_INDEX, type WorkFilterKey } from '../data/profile'
-import { withBase, type Locale } from '../utils/paths'
+import { ARABIC_CASE_STUDY_SLUGS, withBase, type Locale } from '../utils/paths'
 
 interface Props {
   lang: Locale
@@ -28,22 +28,32 @@ const studies = enStudies.map((enEntry) => {
   return { entry: enEntry, href: `/work/${enEntry.data.routeSlug}/`, isArabic: false }
 })
 
-const filters: { key: WorkFilterKey; label: { en: string; ar: string } }[] = [
-  { key: 'all', label: { en: 'All (15)', ar: 'الكل (15)' } },
-  { key: 'saas', label: { en: 'SaaS & LMS', ar: 'SaaS وتعليم' } },
-  { key: 'ai', label: { en: 'AI & LLM', ar: 'ذكاء اصطناعي' } },
-  { key: 'commerce', label: { en: 'Commerce & Logistics', ar: 'تجارة ولوجستيات' } },
-  { key: 'mobile', label: { en: 'Mobile Apps', ar: 'تطبيقات موبايل' } },
+const counts = WORK_INDEX.reduce<Record<string, number>>((acc, row) => {
+  acc[row.category] = (acc[row.category] ?? 0) + 1
+  return acc
+}, {})
+
+const filters: { key: WorkFilterKey; label: { en: string; ar: string }; count: number }[] = [
+  { key: 'all', label: { en: 'All', ar: 'الكل' }, count: WORK_INDEX.length },
+  { key: 'saas', label: { en: 'SaaS & LMS', ar: 'SaaS وتعليم' }, count: counts.saas ?? 0 },
+  { key: 'ai', label: { en: 'AI & LLM', ar: 'ذكاء اصطناعي' }, count: counts.ai ?? 0 },
+  { key: 'commerce', label: { en: 'Commerce & Logistics', ar: 'تجارة ولوجستيات' }, count: counts.commerce ?? 0 },
+  { key: 'mobile', label: { en: 'Mobile Apps', ar: 'تطبيقات موبايل' }, count: counts.mobile ?? 0 },
 ]
+
+const caseStudyHref = (slug: string) =>
+  lang === 'ar' && ARABIC_CASE_STUDY_SLUGS.has(slug)
+    ? `/ar/work/${slug}/`
+    : `/work/${slug}/`
 ---
 
 <section class="container-swiss pt-12 pb-16 md:pt-16">
-  <div class="border-b border-ink pb-6">
+  <div class="border-b border-rule pb-8">
     <p class="meta-label">{lang === 'en' ? 'Work Archive · 2021–2026' : 'أرشيف الأعمال · 2021–2026'}</p>
-    <h1 class="mt-2 text-3xl font-semibold tracking-tight text-ink sm:text-5xl">
+    <h1 class="mt-3 text-4xl font-semibold leading-[1.08] tracking-tight text-ink sm:text-6xl">
       {lang === 'en' ? 'Case Studies & Shipped Systems' : 'دراسات الحالة والأنظمة المُنفّذة'}
     </h1>
-    <p class="mt-4 max-w-2xl text-base text-ink-soft">
+    <p class="mt-5 max-w-2xl text-base leading-relaxed text-ink-soft">
       {lang === 'en'
         ? 'Deep architectural write-ups for flagship systems, followed by the full searchable record of production web platforms, Google Play apps, and NDA enterprise builds.'
         : 'دراسات هندسية مفصّلة لأهم الأنظمة، يليها السجل الكامل لمنصات الويب وتطبيقات Google Play وأنظمة الشركات.'}
@@ -51,34 +61,36 @@ const filters: { key: WorkFilterKey; label: { en: string; ar: string } }[] = [
   </div>
 
   <!-- Case study cards -->
-  <div class="mt-10 grid gap-6 md:grid-cols-2">
+  <div class="mt-10 grid gap-5 md:grid-cols-2">
     {studies.map(({ entry, href, isArabic }, i) => {
       const d = entry.data
       return (
-        <article class="flex flex-col justify-between border border-ink bg-paper-alt/50 p-6">
-          <div>
-            <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-ink-muted">
-              <span>{String(i + 1).padStart(2, '0')} · {d.year} · {d.domain}</span>
+        <article class="reveal group relative flex flex-col justify-between overflow-hidden rounded-[1.5rem] border border-rule bg-paper p-6 transition-colors duration-300 hover:border-accent/40">
+          <span class="pointer-events-none absolute -end-10 -top-12 h-32 w-32 rounded-full bg-gradient-to-br from-gold/15 to-accent/10 blur-2xl transition-opacity group-hover:opacity-100" aria-hidden="true"></span>
+          <div class="relative">
+            <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-ink-muted">
+              <span class="tabular-nums">{String(i + 1).padStart(2, '0')} · {d.year} · {d.domain}</span>
               <div class="flex gap-1.5">
                 {d.status === 'in-progress' && <span class="chip chip-accent">{lang === 'en' ? 'Active' : 'جاري'}</span>}
                 {d.nda && <span class="chip">NDA</span>}
               </div>
             </div>
             <h2 class="mt-3 text-xl font-semibold tracking-tight text-ink">
-              <a href={withBase(href)} class="hover:text-accent">{d.title}</a>
+              <a href={withBase(href)} class="transition-colors hover:text-accent">{d.title}</a>
             </h2>
             <p class="mt-2.5 text-sm leading-relaxed text-ink-soft">{d.summary}</p>
-            <p class="mt-4 border-s-2 border-accent ps-3 font-mono text-xs text-ink">
-              <strong>{d.headlineMetric.value}</strong> — {d.headlineMetric.label}
+            <p class="mt-4 flex items-start gap-2.5 rounded-xl border border-rule bg-paper-alt/70 px-3.5 py-2.5 font-mono text-[11px] leading-relaxed text-ink">
+              <span class="mt-0.5 h-4 w-1 shrink-0 rounded-full bg-gradient-to-b from-gold to-accent" aria-hidden="true"></span>
+              <span><strong class="font-semibold">{d.headlineMetric.value}</strong> — {d.headlineMetric.label}</span>
             </p>
           </div>
-          <div class="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-rule pt-4">
+          <div class="relative mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-rule pt-4">
             <a href={withBase(href)} class="btn-quiet">
               {lang === 'en' ? 'Read Case Study' : isArabic ? 'قراءة الدراسة' : 'قراءة الدراسة (EN)'} {arrow}
             </a>
             <div class="flex gap-3 font-mono text-xs">
-              {d.liveUrl && <a href={d.liveUrl} target="_blank" rel="noopener noreferrer" class="underline hover:text-accent">Live ↗</a>}
-              {d.playStoreUrl && <a href={d.playStoreUrl} target="_blank" rel="noopener noreferrer" class="underline hover:text-accent">Play ↗</a>}
+              {d.liveUrl && <a href={d.liveUrl} target="_blank" rel="noopener noreferrer" class="underline decoration-rule underline-offset-4 transition-colors hover:text-accent hover:decoration-accent">{lang === 'en' ? 'Live' : 'مباشر'} ↗</a>}
+              {d.playStoreUrl && <a href={d.playStoreUrl} target="_blank" rel="noopener noreferrer" class="underline decoration-rule underline-offset-4 transition-colors hover:text-accent hover:decoration-accent">Play ↗</a>}
             </div>
           </div>
         </article>
@@ -88,88 +100,97 @@ const filters: { key: WorkFilterKey; label: { en: string; ar: string } }[] = [
 
   <!-- Filterable full index -->
   <div class="mt-20">
-    <div class="flex flex-wrap items-center justify-between gap-4 border-b border-ink pb-4">
-      <h2 class="text-xl font-semibold tracking-tight text-ink">
-        {lang === 'en' ? 'Complete System Ledger' : 'السجل الكامل للأنظمة'}
-      </h2>
+    <div class="flex flex-wrap items-center justify-between gap-4 border-b border-rule pb-4">
+      <div>
+        <h2 class="text-2xl font-semibold tracking-tight text-ink">
+          {lang === 'en' ? 'Complete System Ledger' : 'السجل الكامل للأنظمة'}
+        </h2>
+        <p
+          id="work-filter-count"
+          class="mt-1 font-mono text-[11px] text-ink-muted"
+          data-template-en="Showing {n} of {total} systems"
+          data-template-ar="عرض {n} من {total} نظاماً"
+        >
+          {lang === 'en' ? `Showing ${WORK_INDEX.length} of ${WORK_INDEX.length} systems` : `عرض ${WORK_INDEX.length} من ${WORK_INDEX.length} نظاماً`}
+        </p>
+      </div>
       <div class="flex flex-wrap gap-2" role="group" aria-label={lang === 'en' ? 'Filter work' : 'تصفية الأعمال'}>
         {filters.map((f, idx) => (
           <button
             type="button"
             data-work-filter={f.key}
             aria-pressed={idx === 0 ? 'true' : 'false'}
-            class="work-filter-btn px-3 py-1.5 font-mono text-xs transition-colors"
+            class="work-filter-btn"
           >
             {f.label[lang]}
+            <span class:list={['tabular-nums rounded-full px-1.5 py-0.5 text-[10px]', idx === 0 ? 'bg-paper/15' : 'bg-paper-alt']}>{f.count}</span>
           </button>
         ))}
       </div>
     </div>
 
-    <div class="mt-4 overflow-x-auto">
-      <table class="w-full border-collapse text-start text-sm">
-        <thead>
-          <tr class="border-b border-rule font-mono text-[11px] uppercase tracking-wider text-ink-muted">
-            <th class="py-3 pe-4 text-start font-medium">{lang === 'en' ? 'Year' : 'السنة'}</th>
-            <th class="py-3 pe-4 text-start font-medium">{lang === 'en' ? 'Project' : 'المشروع'}</th>
-            <th class="hidden py-3 pe-4 text-start font-medium md:table-cell">{lang === 'en' ? 'Stack' : 'التقنيات'}</th>
-            <th class="py-3 pe-4 text-start font-medium">{lang === 'en' ? 'Outcome' : 'المخرج'}</th>
-            <th class="py-3 text-end font-medium">{lang === 'en' ? 'Links' : 'الروابط'}</th>
-          </tr>
-        </thead>
-        <tbody class="divide-y divide-rule" id="work-index-tbody">
-          {WORK_INDEX.map((row) => (
-            <tr data-category={row.category} class="transition-colors hover:bg-paper-alt/70">
-              <td class="tabular-nums py-4 pe-4 font-mono text-xs text-ink-muted whitespace-nowrap align-top">
-                {row.year}
-              </td>
-              <td class="py-4 pe-4 align-top">
-                <p class="font-medium text-ink">{row.name[lang]}</p>
-                <p class="mt-0.5 font-mono text-[11px] text-ink-muted">{row.domain[lang]} · {row.role[lang]}</p>
-              </td>
-              <td class="hidden py-4 pe-4 align-top md:table-cell">
-                <div class="flex flex-wrap gap-1">
-                  {row.stack.map((s) => (
-                    <span class="chip">{s}</span>
-                  ))}
-                </div>
-              </td>
-              <td class="py-4 pe-4 text-ink-soft align-top max-w-md">
-                {row.outcome[lang]}
-              </td>
-              <td class="py-4 text-end font-mono text-xs whitespace-nowrap align-top">
-                <div class="inline-flex flex-col items-end gap-1.5 sm:flex-row sm:items-center sm:gap-3">
-                  {row.caseStudySlug && (
-                    <a
-                      href={withBase(
-                        lang === 'ar' && (row.caseStudySlug === 'hawyati' || row.caseStudySlug === 'magic-linker')
-                          ? `/ar/work/${row.caseStudySlug}/`
-                          : `/work/${row.caseStudySlug}/`,
-                      )}
-                      class="text-accent underline hover:text-accent-dark"
-                    >
-                      {lang === 'en' ? 'Case Study' : 'الدراسة'}
-                    </a>
-                  )}
-                  {row.liveUrl && (
-                    <a href={row.liveUrl} target="_blank" rel="noopener noreferrer" class="underline hover:text-accent">
-                      Live ↗
-                    </a>
-                  )}
-                  {row.playStoreUrl && (
-                    <a href={row.playStoreUrl} target="_blank" rel="noopener noreferrer" class="underline hover:text-accent">
-                      Google Play ↗
-                    </a>
-                  )}
-                  {!row.liveUrl && !row.playStoreUrl && !row.caseStudySlug && (
-                    <span class="text-ink-muted">NDA</span>
-                  )}
-                </div>
-              </td>
+    <div class="mt-5 overflow-hidden rounded-[1.5rem] border border-rule bg-paper">
+      <div class="overflow-x-auto">
+        <table class="w-full border-collapse text-start text-sm">
+          <thead>
+            <tr class="border-b border-rule bg-paper-alt/70 font-mono text-[11px] uppercase tracking-wider text-ink-muted">
+              <th class="py-3.5 pe-4 ps-5 text-start font-medium">{lang === 'en' ? 'Year' : 'السنة'}</th>
+              <th class="py-3.5 pe-4 text-start font-medium">{lang === 'en' ? 'Project' : 'المشروع'}</th>
+              <th class="hidden py-3.5 pe-4 text-start font-medium md:table-cell">{lang === 'en' ? 'Stack' : 'التقنيات'}</th>
+              <th class="py-3.5 pe-4 text-start font-medium">{lang === 'en' ? 'Outcome' : 'المخرج'}</th>
+              <th class="py-3.5 pe-5 text-end font-medium">{lang === 'en' ? 'Links' : 'الروابط'}</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody class="divide-y divide-rule" id="work-index-tbody">
+            {WORK_INDEX.map((row) => (
+              <tr data-category={row.category} class="transition-colors hover:bg-accent-tint/35">
+                <td class="tabular-nums py-4 pe-4 ps-5 font-mono text-xs text-ink-muted whitespace-nowrap align-top">
+                  {row.year}
+                </td>
+                <td class="py-4 pe-4 align-top">
+                  <p class="font-medium text-ink">{row.name[lang]}</p>
+                  <p class="mt-0.5 font-mono text-[11px] text-ink-muted">{row.domain[lang]} · {row.role[lang]}</p>
+                </td>
+                <td class="hidden py-4 pe-4 align-top md:table-cell">
+                  <div class="flex flex-wrap gap-1">
+                    {row.stack.map((s) => (
+                      <span class="chip">{s}</span>
+                    ))}
+                  </div>
+                </td>
+                <td class="py-4 pe-4 text-ink-soft align-top max-w-md">
+                  {row.outcome[lang]}
+                </td>
+                <td class="py-4 pe-5 text-end font-mono text-xs whitespace-nowrap align-top">
+                  <div class="inline-flex flex-col items-end gap-1.5 sm:flex-row sm:items-center sm:gap-3">
+                    {row.caseStudySlug && (
+                      <a
+                        href={withBase(caseStudyHref(row.caseStudySlug))}
+                        class="text-accent-dark underline decoration-accent/35 underline-offset-4 transition-colors hover:text-[#9A3412] hover:decoration-current"
+                      >
+                        {lang === 'en' ? 'Case Study' : 'الدراسة'}
+                      </a>
+                    )}
+                    {row.liveUrl && (
+                      <a href={row.liveUrl} target="_blank" rel="noopener noreferrer" class="underline decoration-rule underline-offset-4 transition-colors hover:text-accent hover:decoration-accent">
+                        {lang === 'en' ? 'Live' : 'مباشر'} ↗
+                      </a>
+                    )}
+                    {row.playStoreUrl && (
+                      <a href={row.playStoreUrl} target="_blank" rel="noopener noreferrer" class="underline decoration-rule underline-offset-4 transition-colors hover:text-accent hover:decoration-accent">
+                        Google Play ↗
+                      </a>
+                    )}
+                    {!row.liveUrl && !row.playStoreUrl && !row.caseStudySlug && (
+                      <span class="text-ink-muted">NDA</span>
+                    )}
+                  </div>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </div>
   </div>
 </section>
@@ -178,7 +199,19 @@ const filters: { key: WorkFilterKey; label: { en: string; ar: string } }[] = [
   (() => {
     const buttons = document.querySelectorAll('.work-filter-btn')
     const rows = document.querySelectorAll('#work-index-tbody tr')
+    const counter = document.getElementById('work-filter-count')
     if (!buttons.length || !rows.length) return
+
+    const updateCount = () => {
+      if (!counter) return
+      const visible = Array.from(rows).filter((tr) => !tr.classList.contains('hidden')).length
+      const isArabic = counter.getAttribute('data-template-ar') && document.documentElement.lang === 'ar'
+      const template =
+        (isArabic ? counter.getAttribute('data-template-ar') : counter.getAttribute('data-template-en')) || ''
+      counter.textContent = template
+        .replace('{n}', String(visible))
+        .replace('{total}', String(rows.length))
+    }
 
     buttons.forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -190,6 +223,7 @@ const filters: { key: WorkFilterKey; label: { en: string; ar: string } }[] = [
           const cat = tr.getAttribute('data-category')
           tr.classList.toggle('hidden', key !== 'all' && cat !== key)
         })
+        updateCount()
       })
     })
   })()

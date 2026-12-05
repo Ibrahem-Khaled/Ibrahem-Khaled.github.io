@@ -7,17 +7,23 @@ import { withBase } from '../utils/paths'
 <Base
   lang="en"
   title={`Page Not Found — ${PROFILE.name.en}`}
-  description="The requested page could not be found."
+  description="The requested page could not be found. الصفحة المطلوبة غير موجودة."
 >
-  <section class="container-swiss py-24">
+  <section class="container-swiss py-20 md:py-28">
     <p class="meta-label">Error 404</p>
-    <h1 class="mt-3 text-4xl font-semibold tracking-tight text-ink">Page not found</h1>
-    <p class="mt-3 max-w-md text-sm text-ink-soft">
+    <p class="mt-4 font-mono text-7xl font-semibold leading-none text-gradient-warm sm:text-9xl" aria-hidden="true">404</p>
+    <h1 class="mt-4 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">Page not found</h1>
+    <p class="mt-1 text-2xl font-semibold text-ink-soft" dir="rtl">الصفحة غير موجودة</p>
+    <p class="mt-4 max-w-md text-sm leading-relaxed text-ink-soft">
       The link may have moved during the 2026 portfolio rebuild. Use the links below to continue.
+    </p>
+    <p class="mt-1 max-w-md text-sm leading-relaxed text-ink-muted" dir="rtl">
+      ربما تغيّر الرابط بعد إعادة بناء الموقع. استخدم الروابط التالية للمتابعة.
     </p>
     <div class="mt-8 flex flex-wrap gap-3">
       <a href={withBase('/')} class="btn-primary">Go Home →</a>
       <a href={withBase('/work/')} class="btn-secondary">View Case Studies</a>
+      <a href={withBase('/ar/')} class="btn-secondary" dir="rtl">الرئيسية بالعربية</a>
     </div>
   </section>
 </Base>

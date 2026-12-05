@@ -7,10 +7,10 @@ interface Props {
 const { variant, caption } = Astro.props
 ---
 
-<figure class="my-8 border border-rule bg-paper-alt p-4 sm:p-6" dir="ltr">
-  <div class="mb-4 flex items-center justify-between border-b border-rule pb-2.5 font-mono text-[11px] uppercase tracking-wider text-ink-muted">
-    <span>Abstract Interface Wireframe · NDA Redacted</span>
-    <span>Schematic View</span>
+<figure class="my-8 overflow-hidden rounded-2xl border border-rule bg-paper p-4 shadow-[0_20px_44px_-34px_rgba(26,20,13,0.45)] sm:p-6" dir="ltr">
+  <div class="mb-4 flex items-center justify-between gap-3 border-b border-rule pb-3 font-mono text-[11px] uppercase tracking-wider text-ink-muted">
+    <span class="inline-flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true"></span>Abstract Interface Wireframe · NDA Redacted</span>
+    <span class="rounded-full border border-rule bg-paper-alt px-2.5 py-0.5 text-[10px] normal-case tracking-normal text-ink-soft">Schematic View</span>
   </div>
 
   {variant === 'qwen-pipeline' ? (
@@ -18,7 +18,7 @@ const { variant, caption } = Astro.props
       <div class="space-y-3 border-b border-rule pb-4 sm:col-span-7 sm:border-b-0 sm:border-e sm:pb-0 sm:pe-4">
         <div class="flex items-center justify-between font-mono text-[11px] text-ink-muted">
           <span>LESSON STAGE · SYNCED VISUAL</span>
-          <span class="text-accent">STREAMING</span>
+          <span class="text-accent-dark">STREAMING</span>
         </div>
         <div class="grid h-36 place-items-center border border-dashed border-rule bg-paper-alt p-4 text-center font-mono text-xs text-ink-muted">
           [ Slide / Formula Canvas Synced to Audio Timestamps ]
@@ -36,7 +36,7 @@ const { variant, caption } = Astro.props
         <div class="font-mono text-[11px] text-ink-muted">INFERENCE TELEMETRY</div>
         <div class="border border-rule bg-paper-alt p-2.5 font-mono text-[11px]">
           <div class="flex justify-between"><span>Model</span><span class="font-semibold">qwen-finetuned</span></div>
-          <div class="mt-1 flex justify-between"><span>Cache</span><span class="text-accent">Redis Semantic Hit</span></div>
+          <div class="mt-1 flex justify-between"><span>Cache</span><span class="text-accent-dark">Redis Semantic Hit</span></div>
           <div class="mt-1 flex justify-between"><span>Transport</span><span>SSE Chunked</span></div>
           <div class="mt-1 flex justify-between"><span>Fallback</span><span>Armed (Closed)</span></div>
         </div>
@@ -75,7 +75,7 @@ const { variant, caption } = Astro.props
           </div>
           <div class="border border-rule bg-paper-alt p-2.5">
             <div class="text-ink-muted">VARIANCE</div>
-            <div class="mt-1 text-sm font-semibold text-accent">0.00% OK</div>
+            <div class="mt-1 text-sm font-semibold text-accent-dark">0.00% OK</div>
           </div>
         </div>
         <div class="border border-dashed border-rule p-2.5 text-ink-muted">

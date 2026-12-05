@@ -12,7 +12,7 @@ import {
   STACK_GROUPS,
   WORK_INDEX,
 } from '../data/profile'
-import { withBase, type Locale } from '../utils/paths'
+import { ARABIC_CASE_STUDY_SLUGS, withBase, type Locale } from '../utils/paths'
 
 interface Props {
   lang: Locale
@@ -41,151 +41,335 @@ const featuredStudies = enStudies.map((enEntry) => {
 })
 
 const arrow = lang === 'en' ? '→' : '←'
+
+const nameParts = PROFILE.name[lang].split(' ')
+const firstName = lang === 'en' ? nameParts[0].toUpperCase() : nameParts[0]
+const lastName = lang === 'en' ? nameParts.slice(1).join(' ').toUpperCase() : nameParts.slice(1).join(' ')
+
+const marqueeItems = [
+  'Laravel',
+  'React',
+  'React Native',
+  'Three.js',
+  'Node.js',
+  'Python',
+  'PostgreSQL',
+  'Qwen LLM',
+  'WebSockets',
+  'Docker',
+  'TypeScript',
+  'Stripe',
+]
+
+const caseStudyHref = (slug: string) =>
+  lang === 'ar' && ARABIC_CASE_STUDY_SLUGS.has(slug)
+    ? `/ar/work/${slug}/`
+    : `/work/${slug}/`
+
+const services = [
+  {
+    icon: '<path d="M12 3 21 8 12 13 3 8 12 3Z"/><path d="M3 13l9 5 9-5"/><path d="M3 18l9 5 9-5"/>',
+    title: { en: 'Multi-Tenant SaaS', ar: 'منصات SaaS متعددة المستأجرين' },
+    desc: {
+      en: 'Isolated tenant databases, billing, dashboards and role-based admin built to survive real load.',
+      ar: 'قواعد بيانات معزولة لكل مستأجر، فواتير ولوحات تحكم وصلاحيات إدارة مبنية لتحمل الضغط الحقيقي.',
+    },
+    proof: { en: 'ERP/CRM · Fuel SaaS · LMS', ar: 'ERP/CRM · محطات وقود · منصات تعليم' },
+  },
+  {
+    icon: '<rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/>',
+    title: { en: 'Mobile Apps', ar: 'تطبيقات الموبايل' },
+    desc: {
+      en: 'React Native apps from API to Google Play release, with native auth, push notifications and offline states.',
+      ar: 'تطبيقات React Native من الـ API حتى النشر على Google Play، مع بصمة وPush وحالات بدون إنترنت.',
+    },
+    proof: { en: 'Al-Sorayai · Albasera · Magic Linker', ar: 'عائلة السريع · البصيرة · ماجيك لينكر' },
+  },
+  {
+    icon: '<path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4L12 2Z"/>',
+    title: { en: 'AI & LLM Systems', ar: 'أنظمة الذكاء الاصطناعي' },
+    desc: {
+      en: 'Self-hosted LLMs, autonomous agents and AI workflows with measured cost and latency.',
+      ar: 'نماذج LLM مستضافة ذاتياً، وكلاء أذكياء، وتدفقات AI بتكلفة وزمن استجابة مقاسين.',
+    },
+    proof: { en: 'Qwen · Souqak AI · SIOSS', ar: 'Qwen · سوقك AI · SIOSS' },
+  },
+  {
+    icon: '<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/>',
+    title: { en: 'Payments & Infra', ar: 'الدفع والبنية التحتية' },
+    desc: {
+      en: 'Multi-currency gateways, idempotent webhooks, Docker deployments and CI/CD pipelines.',
+      ar: 'بوابات دفع متعددة العملات، Webhooks آمنة من التكرار، نشر Docker وخطوط CI/CD.',
+    },
+    proof: { en: 'Stripe · PayPal · Moyasar', ar: 'Stripe · PayPal · ميسّر' },
+  },
+]
+
+const labExperiments = [
+  {
+    title: 'BUG WARS',
+    kind: { en: '3D FPS · Three.js', ar: 'تصويب 3D · Three.js' },
+    desc: {
+      en: 'Defend a mainframe against SyntaxErrors and Memory Leaks in a fully procedural 3D arena.',
+      ar: 'دافع عن السيرفر الرئيسي ضد أخطاء الأكواد وتسريبات الذاكرة في ساحة 3D كاملة.',
+    },
+    href: `${prefix}/lab/bug-wars/`,
+    tags: ['WebGL', 'Zustand', 'Web Audio'],
+  },
+  {
+    title: 'TIC-TAC-TOE',
+    kind: { en: 'Minimax · React Island', ar: 'Minimax · جزيرة React' },
+    desc: {
+      en: 'A keyboard-accessible React island showing isolated hydration inside a static Astro page.',
+      ar: 'مكوّن React معزول يدعم لوحة المفاتيح ويوضح فكرة الـ hydration داخل صفحة Astro ثابتة.',
+    },
+    href: `${prefix}/lab/tic-tac-toe/`,
+    tags: ['React 19', 'Astro', 'TypeScript'],
+  },
+]
 ---
 
 <!-- ══ HERO ══════════════════════════════════════════════════════════════════ -->
-<section class="container-swiss pt-12 pb-16 md:pt-20 md:pb-20">
-  <div class="grid items-start gap-12 lg:grid-cols-12">
-    <div class="lg:col-span-8">
-      <div class="flex flex-wrap items-center gap-3 font-mono text-xs text-ink-muted">
-        <span class="inline-flex items-center gap-2 text-ink">
-          <span class="h-2 w-2 rounded-full bg-accent"></span>
-          {PROFILE.availability[lang]}
+<section class="surface-dark grain relative overflow-hidden">
+  <!-- Aurora glow -->
+  <div
+    class="aurora pointer-events-none absolute -top-64 start-1/2 h-[46rem] w-[60rem] -translate-x-1/2 rounded-full opacity-60 blur-3xl"
+    aria-hidden="true"
+    style="background: radial-gradient(closest-side, rgba(234,88,12,0.38), rgba(245,165,36,0.14) 48%, transparent 72%)"
+  ></div>
+
+  <div class="container-swiss relative pt-10 md:pt-14">
+    <!-- Meta row -->
+    <div class="hero-in flex flex-wrap items-center justify-between gap-3">
+      <div class="inline-flex max-w-full flex-wrap items-center gap-2.5 rounded-full border border-paper/15 bg-paper/5 px-4 py-2 text-xs text-paper/70 backdrop-blur-sm">
+        <span class="relative flex h-2 w-2">
+          <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-gold opacity-60"></span>
+          <span class="relative inline-flex h-2 w-2 rounded-full bg-gold"></span>
         </span>
-        <span aria-hidden="true">·</span>
-        <span>{PROFILE.location[lang]}</span>
+        <span class="text-paper/85">{PROFILE.availability[lang]}</span>
       </div>
-
-      <h1
-        class:list={[
-          'mt-6 text-3xl font-semibold tracking-tight text-ink sm:text-5xl',
-          lang === 'ar'
-            ? 'lg:text-[3.1rem] lg:leading-[1.28]'
-            : 'lg:text-[3.35rem] lg:leading-[1.08]',
-        ]}
-      >
-        {PROFILE.positioning[lang]}
-      </h1>
-
-      <p class="mt-6 max-w-2xl text-base leading-relaxed text-ink-soft sm:text-lg">
-        {PROFILE.summary[lang]}
+      <p class="font-mono text-[11px] uppercase tracking-[0.16em] text-paper/50" dir={lang === 'ar' ? 'rtl' : 'ltr'}>
+        {lang === 'en' ? 'Egypt · UTC+2 · Remote worldwide' : 'مصر · UTC+2 · عن بُعد عالمياً'}
       </p>
+    </div>
 
-      <div class="mt-9 flex flex-wrap items-center gap-3.5">
-        <a href="#selected-work" class="btn-primary">
-          {lang === 'en' ? 'Selected Case Studies' : 'دراسات الحالة والمشاريع'} ↓
-        </a>
-        <a href={withBase(`${prefix}/hire/`)} class="btn-secondary">
-          {lang === 'en' ? 'Hire / Engage' : 'تعاقد على مشروع'} {arrow}
-        </a>
-        <a
-          href={withBase(PROFILE.cvPath)}
-          download="Ibrahim_Khaled_CV.pdf"
-          class="btn-quiet ms-1"
-        >
-          {lang === 'en' ? 'Download CV (PDF) ↓' : 'تحميل السيرة الذاتية (PDF) ↓'}
-        </a>
+    <!-- Giant name + portrait -->
+    <div class="mt-8 grid items-end gap-10 md:mt-10 lg:grid-cols-12 lg:gap-12">
+      <div class="hero-in hero-delay-1 lg:col-span-7">
+        <h1 class:list={[
+          'text-[clamp(3.5rem,10vw,7.75rem)] font-bold uppercase text-paper',
+          lang === 'ar'
+            ? 'leading-[1.02] tracking-normal'
+            : 'leading-[0.86] tracking-[-0.035em]',
+        ]}>
+          <span class="block">{firstName}</span>
+          <span class="text-gradient block pb-[0.12em]">{lastName}</span>
+        </h1>
+        <p class="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-base font-medium text-paper/85 sm:text-lg">
+          <span>{PROFILE.role[lang]}</span>
+          <span class="h-1 w-1 rounded-full bg-gold/70" aria-hidden="true"></span>
+          <span class="text-paper/50">{PROFILE.subtitle[lang]}</span>
+        </p>
+        <p class="mt-4 max-w-2xl text-base leading-relaxed text-paper/60">
+          {PROFILE.positioning[lang]}
+        </p>
+        <div class="mt-8 flex flex-wrap items-center gap-3.5">
+          <a href="#selected-work" class="btn-primary">
+            {lang === 'en' ? 'Selected Case Studies' : 'دراسات الحالة والمشاريع'}
+            <span aria-hidden="true">↓</span>
+          </a>
+          <a href={withBase(`${prefix}/hire/`)} class="btn-ghost-dark">
+            {lang === 'en' ? 'Hire / Engage' : 'تعاقد على مشروع'} {arrow}
+          </a>
+          <a
+            href={withBase(PROFILE.cvPath)}
+            download="Ibrahim_Khaled_CV.pdf"
+            class="inline-flex items-center gap-1.5 px-1 py-2 text-sm font-medium text-paper/60 underline decoration-paper/25 underline-offset-4 transition-colors hover:text-gold"
+          >
+            {lang === 'en' ? 'Download CV' : 'تحميل السيرة'}
+            <span aria-hidden="true">↓</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Portrait -->
+      <div class="hero-in hero-delay-2 lg:col-span-5">
+        <div class="relative mx-auto max-w-[15.5rem] sm:max-w-[19rem] lg:ms-auto lg:me-0">
+          <div class="absolute -inset-5 rounded-[2.5rem] bg-gradient-to-br from-gold/35 via-accent/30 to-transparent blur-2xl" aria-hidden="true"></div>
+
+          <figure class="relative overflow-hidden rounded-t-[12rem] rounded-b-[1.75rem] border border-paper/15 bg-night-soft p-2.5 shadow-2xl">
+            <img
+              src={withBase('/images/team/ibrahim-khaled.webp')}
+              alt={PROFILE.name[lang]}
+              width={640}
+              height={800}
+              loading="eager"
+              decoding="async"
+              class="block aspect-4/5 w-full rounded-t-[11rem] rounded-b-[1.35rem] object-cover"
+            />
+            <figcaption class="flex items-center justify-between px-3 pt-3 pb-2 font-mono text-[10px] uppercase tracking-[0.16em] text-paper/65">
+              <span>{lang === 'en' ? 'Ibrahim Khaled' : 'إبراهيم خالد'}</span>
+              <span dir={lang === 'ar' ? 'rtl' : 'ltr'}>{lang === 'en' ? 'EGY · UTC+2' : 'مصر · UTC+2'}</span>
+            </figcaption>
+          </figure>
+
+          <div class="absolute -start-2 top-16 rounded-2xl border border-paper/15 bg-night/90 px-4 py-3 shadow-xl backdrop-blur-sm sm:-start-5">
+            <p class="tabular-nums text-xl font-semibold leading-none text-gold">{HERO_FACTS[0].value[lang]}</p>
+            <p class="mt-1.5 text-[10px] uppercase tracking-[0.12em] text-paper/60">{HERO_FACTS[0].label[lang]}</p>
+          </div>
+          <div class="absolute -end-1 bottom-24 rounded-2xl border border-paper/15 bg-night/90 px-4 py-3 shadow-xl backdrop-blur-sm sm:-end-4">
+            <p class="tabular-nums text-xl font-semibold leading-none text-gradient">{HERO_FACTS[2].value[lang]}</p>
+            <p class="mt-1.5 text-[10px] uppercase tracking-[0.12em] text-paper/60">{HERO_FACTS[2].label[lang]}</p>
+          </div>
+        </div>
       </div>
     </div>
 
-    <!-- Real editorial portrait (replaces generic AI headshot / fake terminal) -->
-    <div class="lg:col-span-4">
-      <figure class="mx-auto max-w-xs border border-ink bg-paper-alt p-2 lg:ms-auto lg:me-0">
-        <img
-          src={withBase('/images/team/ibrahim-khaled.webp')}
-          alt={PROFILE.name[lang]}
-          width={640}
-          height={800}
-          loading="eager"
-          decoding="async"
-          class="block aspect-4/5 w-full object-cover"
-        />
-        <figcaption class="flex items-center justify-between px-1 pt-2 font-mono text-[11px] text-ink-muted" dir="ltr">
-          <span>{PROFILE.name.en}</span>
-          <span>EGY · UTC+2</span>
-        </figcaption>
-      </figure>
-    </div>
+    <!-- Stats strip inside the hero -->
+    <dl class="hero-in hero-delay-3 mt-12 grid grid-cols-2 border-t border-paper/10 md:mt-16 md:grid-cols-4">
+      {HERO_FACTS.map((fact) => (
+        <div class="border-b border-paper/10 px-1 py-6 md:border-b-0 md:border-s md:px-5 md:first:border-s-0 md:first:ps-0">
+          <dt class="font-mono text-[10px] uppercase tracking-[0.14em] text-paper/45">{fact.label[lang]}</dt>
+          <dd class="tabular-nums mt-2.5 text-2xl font-semibold tracking-tight text-paper sm:text-3xl">{fact.value[lang]}</dd>
+          <dd class="mt-1 text-[11px] leading-relaxed text-paper/50">{fact.detail[lang]}</dd>
+        </div>
+      ))}
+    </dl>
   </div>
 
-  <!-- Evidence Strip (Real numbers only, zero animated counters) -->
-  <dl class="mt-14 grid grid-cols-2 gap-6 border-y border-ink py-6 md:grid-cols-4">
-    {HERO_FACTS.map((fact) => (
-      <div class="min-w-0">
-        <dt class="meta-label">{fact.label[lang]}</dt>
-        <dd class="tabular-nums mt-2 text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
-          {fact.value[lang]}
-        </dd>
-        <dd class="mt-1 text-xs text-ink-muted">{fact.detail[lang]}</dd>
+  <!-- Tech marquee -->
+  <div class="relative border-t border-paper/10">
+    <div class="marquee py-4">
+      <div class="marquee-track items-center">
+        {[0, 1].map((copy) => (
+          <div class="flex items-center" aria-hidden={copy === 1 ? 'true' : undefined}>
+            {marqueeItems.map((item) => (
+              <span class="flex items-center">
+                <span class="px-6 font-mono text-[11px] uppercase tracking-[0.18em] text-paper/50" dir="ltr">{item}</span>
+                <span class="h-1 w-1 rounded-full bg-accent/70"></span>
+              </span>
+            ))}
+          </div>
+        ))}
       </div>
-    ))}
-  </dl>
+    </div>
+  </div>
 </section>
 
-<!-- ══ 01 · SELECTED CASE STUDIES ═══════════════════════════════════════════ -->
-<section id="selected-work" class="container-swiss py-14 md:py-20">
-  <div class="flex flex-wrap items-end justify-between gap-4 border-b border-ink pb-5">
+<!-- ══ MANIFESTO BAND ═══════════════════════════════════════════════════════ -->
+<section class="container-swiss py-16 md:py-24">
+  <div class="grid gap-8 md:grid-cols-12 md:items-start">
+    <div class="md:col-span-3">
+      <p class="meta-label">{lang === 'en' ? 'The short version' : 'باختصار'}</p>
+      <span class="mt-4 block h-px w-14 bg-gradient-to-r from-accent to-gold" aria-hidden="true"></span>
+    </div>
+    <div class="md:col-span-9">
+      <p class="max-w-4xl text-2xl font-medium leading-snug tracking-tight text-ink sm:text-3xl lg:text-[2.15rem] lg:leading-[1.35]">
+        {lang === 'en' ? (
+          <>I design and ship <span class="text-gradient-warm">multi-tenant SaaS</span>, <span class="text-gradient-warm">multi-currency payments</span>, and <span class="text-gradient-warm">self-hosted AI</span> systems for clients and teams across Saudi Arabia, Yemen, Jordan, Iraq, and Egypt.</>
+        ) : (
+          <>أصمّم وأطلق <span class="text-gradient-warm">منصات SaaS متعددة المستأجرين</span>، و<span class="text-gradient-warm">بوابات دفع متعددة العملات</span>، و<span class="text-gradient-warm">أنظمة ذكاء اصطناعي مستضافة ذاتياً</span> لعملاء وفرق في السعودية واليمن والأردن والعراق ومصر.</>
+        )}
+      </p>
+      <p class="mt-5 max-w-2xl text-base leading-relaxed text-ink-muted">
+        {PROFILE.summary[lang]}
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 01 · WHAT I BUILD ═══════════════════════════════════════════════════ -->
+<section class="container-swiss py-16 md:py-24">
+  <div class="flex flex-wrap items-end justify-between gap-5">
     <div>
-      <p class="meta-label">01 / {lang === 'en' ? 'Engineering Case Studies' : 'دراسات حالة هندسية'}</p>
-      <h2 class="mt-2 text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
+      <p class="meta-label">01 / {lang === 'en' ? 'What I Build' : 'ماذا أبني'}</p>
+      <h2 class="mt-3 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+        {lang === 'en' ? 'From schema to store release.' : 'من قاعدة البيانات حتى الإطلاق.'}
+      </h2>
+    </div>
+    <a href={withBase(`${prefix}/hire/`)} class="btn-quiet">
+      {lang === 'en' ? 'See how we can work together' : 'شوف كيف نقدر نشتغل مع بعض'} {arrow}
+    </a>
+  </div>
+  <div class="mt-10 grid gap-x-10 gap-y-0 md:grid-cols-2">
+    {services.map((service, i) => (
+      <article class:list={['reveal group flex items-start gap-4 border-t border-rule py-6 transition-colors hover:border-accent/60', i === 1 && 'reveal-delay-1', i === 2 && 'reveal-delay-2', i === 3 && 'reveal-delay-3']}>
+        <span class="mt-0.5 font-mono text-xs text-ink-muted">0{i + 1}</span>
+        <div class="min-w-0">
+          <h3 class="flex items-center gap-2.5 text-lg font-semibold tracking-tight text-ink">
+            <svg class="h-4.5 w-4.5 shrink-0 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={service.icon} />
+            {service.title[lang]}
+          </h3>
+          <p class="mt-1.5 text-sm leading-relaxed text-ink-soft">{service.desc[lang]}</p>
+          <p class="mt-2 font-mono text-[10px] uppercase tracking-[0.08em] text-ink-muted">{service.proof[lang]}</p>
+        </div>
+      </article>
+    ))}
+  </div>
+</section>
+
+<!-- ══ 02 · SELECTED CASE STUDIES ═══════════════════════════════════════════ -->
+<section id="selected-work" class="container-swiss py-16 md:py-24">
+  <div class="flex flex-wrap items-end justify-between gap-5">
+    <div>
+      <p class="meta-label">02 / {lang === 'en' ? 'Engineering Case Studies' : 'دراسات حالة هندسية'}</p>
+      <h2 class="mt-3 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
         {lang === 'en' ? 'Selected Production Work' : 'أبرز الأنظمة الإنتاجية'}
       </h2>
     </div>
     <a href={withBase(`${prefix}/work/`)} class="btn-quiet">
-      {lang === 'en' ? 'View full index (15 systems)' : 'عرض الفهرس الكامل (15 نظاماً)'} {arrow}
+      {lang === 'en' ? `View full index (${WORK_INDEX.length} systems)` : `عرض الفهرس الكامل (${WORK_INDEX.length} نظاماً)`} {arrow}
     </a>
   </div>
 
-  <div class="divide-y divide-rule">
+  <div class="mt-10 space-y-8">
     {featuredStudies.map(({ entry, href, isArabic }, index) => {
       const d = entry.data
       const num = String(index + 1).padStart(2, '0')
       return (
-        <article class="grid gap-8 py-12 lg:grid-cols-12 lg:items-start">
-          <!-- Copy Column -->
-          <div class="min-w-0 lg:col-span-5">
-            <div class="flex flex-wrap items-center gap-2 font-mono text-xs text-ink-muted">
-              <span class="font-semibold text-accent">{num}</span>
-              <span>·</span>
-              <span>{d.year}</span>
-              <span>·</span>
+        <article class="reveal group grid gap-8 border-t border-rule py-10 first:border-t-0 first:pt-0 sm:py-12 lg:grid-cols-12 lg:items-center lg:gap-10">
+          <!-- Copy -->
+          <div class:list={['min-w-0 lg:col-span-5', index % 2 === 1 && 'lg:order-2']}>
+            <div class="flex flex-wrap items-center gap-2 font-mono text-[11px] text-ink-muted">
+              <span class="grid h-7 w-7 place-items-center rounded-lg bg-ink font-mono text-[11px] font-semibold text-paper">{num}</span>
+              <span class="tabular-nums">{d.year}</span>
+              <span class="h-1 w-1 rounded-full bg-rule"></span>
               <span>{d.domain}</span>
               {d.status === 'in-progress' && (
                 <span class="chip chip-accent">
                   {lang === 'en' ? 'In Progress' : 'قيد التطوير'}
                 </span>
               )}
-              {d.nda && (
-                <span class="chip">NDA</span>
-              )}
+              {d.nda && <span class="chip">NDA</span>}
             </div>
 
-            <h3 class="mt-3 text-2xl font-semibold tracking-tight text-ink leading-snug">
+            <h3 class="mt-4 text-2xl font-semibold leading-snug tracking-tight text-ink">
               <a href={withBase(href)} class="transition-colors hover:text-accent">
                 {d.title}
               </a>
             </h3>
 
-            <p class="mt-3 text-sm leading-relaxed text-ink-soft sm:text-base">
+            <p class="mt-3 text-sm leading-relaxed text-ink-soft sm:text-[15px]">
               {d.summary}
             </p>
 
-            <!-- Headline Metric -->
-            <div class="mt-5 border-s-2 border-accent bg-paper-alt px-4 py-3">
-              <p class="tabular-nums text-lg font-semibold text-ink">{d.headlineMetric.value}</p>
-              <p class="text-xs text-ink-muted">{d.headlineMetric.label}</p>
+            <!-- Headline metric -->
+            <div class="mt-5 flex items-start gap-3">
+              <span class="mt-1 h-8 w-0.5 shrink-0 bg-accent" aria-hidden="true"></span>
+              <div>
+                <p class="tabular-nums text-lg font-semibold leading-tight text-ink">{d.headlineMetric.value}</p>
+                <p class="mt-0.5 text-xs leading-relaxed text-ink-muted">{d.headlineMetric.label}</p>
+              </div>
             </div>
 
-            <!-- Stack -->
             <div class="mt-5 flex flex-wrap gap-1.5">
               {d.stack.map((tech) => (
                 <span class="chip">{tech}</span>
               ))}
             </div>
 
-            <!-- Links -->
-            <div class="mt-6 flex flex-wrap items-center gap-5">
-              <a href={withBase(href)} class="btn-primary">
+            <div class="mt-6 flex flex-wrap items-center gap-4">
+              <a href={withBase(href)} class="btn-primary text-xs">
                 {lang === 'en'
                   ? 'Read Architecture Study'
                   : isArabic
@@ -194,20 +378,20 @@ const arrow = lang === 'en' ? '→' : '←'
                 {arrow}
               </a>
               {d.liveUrl && (
-                <a href={d.liveUrl} target="_blank" rel="noopener noreferrer" class="btn-quiet">
-                  {lang === 'en' ? 'Live Site ↗' : 'الموقع الحي ↗'}
+                <a href={d.liveUrl} target="_blank" rel="noopener noreferrer" class="btn-quiet text-xs">
+                  {lang === 'en' ? 'Live Site' : 'الموقع الحي'} ↗
                 </a>
               )}
               {d.playStoreUrl && (
-                <a href={d.playStoreUrl} target="_blank" rel="noopener noreferrer" class="btn-quiet">
+                <a href={d.playStoreUrl} target="_blank" rel="noopener noreferrer" class="btn-quiet text-xs">
                   Google Play ↗
                 </a>
               )}
             </div>
           </div>
 
-          <!-- Visual Proof Column -->
-          <div class="min-w-0 lg:col-span-7">
+          <!-- Visual proof -->
+          <div class:list={['min-w-0 lg:col-span-7', index % 2 === 1 && 'lg:order-1']}>
             {d.coverImage ? (
               <a href={withBase(href)} class="block transition-opacity hover:opacity-95" aria-label={d.title}>
                 <DeviceFrame
@@ -216,7 +400,11 @@ const arrow = lang === 'en' ? '→' : '←'
                   width={d.coverImage.width}
                   height={d.coverImage.height}
                   urlLabel={d.coverImage.urlLabel}
-                  figureLabel={`CASE ${num} — ${d.liveUrl ? 'LIVE PRODUCTION CAPTURE' : 'SYSTEM VIEW'}`}
+                  figureLabel={
+                    lang === 'en'
+                      ? `CASE ${num} — ${d.liveUrl ? 'LIVE PRODUCTION CAPTURE' : 'SYSTEM VIEW'}`
+                      : `دراسة ${num} — ${d.liveUrl ? 'لقطة إنتاج حية' : 'عرض النظام'}`
+                  }
                   loading={index === 0 ? 'eager' : 'lazy'}
                 />
               </a>
@@ -240,32 +428,28 @@ const arrow = lang === 'en' ? '→' : '←'
 </section>
 
 <!-- ══ 02 · LIVE WEB & GOOGLE PLAY RELEASES ═════════════════════════════════ -->
-<section class="border-y border-rule bg-paper-alt/55 py-16 md:py-20">
+<section class="border-y border-rule bg-paper-alt/50 py-16 md:py-24">
   <div class="container-swiss">
-    <div class="border-b border-ink pb-5">
-      <p class="meta-label">02 / {lang === 'en' ? 'Verified Public Releases' : 'إطلاقات حية وموثقة'}</p>
-      <h2 class="mt-2 text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
+    <div class="max-w-3xl">
+      <p class="meta-label">03 / {lang === 'en' ? 'Verified Public Releases' : 'إطلاقات حية وموثقة'}</p>
+      <h2 class="mt-3 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
         {lang === 'en' ? 'More Shipped Web & Google Play Products' : 'مشاريع ويب وتطبيقات إضافية على Google Play'}
       </h2>
-      <p class="mt-2 max-w-2xl text-sm text-ink-muted">
+      <p class="mt-3 text-sm leading-relaxed text-ink-muted sm:text-base">
         {lang === 'en'
           ? 'Real production builds published with client permission — where I served as the sole responsible full-stack and mobile engineer.'
           : 'منتجات فعلية منشورة بإذن أصحابها — توليت فيها البرمجة والمسؤولية التقنية الكاملة من البداية حتى النشر.'}
       </p>
     </div>
 
-    <div class="mt-10 space-y-12">
+    <div class="mt-10 space-y-6">
       {SHIPPED_SHOWCASE.map((item) => (
-        <article class="grid gap-8 border-b border-rule pb-12 last:border-b-0 last:pb-0 lg:grid-cols-12 lg:items-center">
+        <article class="reveal grid gap-8 border-t border-rule py-10 sm:py-12 lg:grid-cols-12 lg:items-center">
           <div class="lg:col-span-5">
             <p class="meta-label">{item.year} · {item.kind[lang]}</p>
-            <h3 class="mt-2 text-xl font-semibold tracking-tight text-ink sm:text-2xl">
-              {item.name[lang]}
-            </h3>
-            <p class="mt-3 text-sm leading-relaxed text-ink-soft">
-              {item.summary[lang]}
-            </p>
-            <p class="mt-4 font-mono text-xs font-medium text-accent">
+            <h3 class="mt-2 text-xl font-semibold tracking-tight text-ink sm:text-2xl">{item.name[lang]}</h3>
+            <p class="mt-3 text-sm leading-relaxed text-ink-soft">{item.summary[lang]}</p>
+            <p class="mt-4 font-mono text-[11px] font-medium text-accent-dark">
               {item.metric[lang]}
             </p>
             <div class="mt-4 flex flex-wrap gap-1.5">
@@ -273,15 +457,15 @@ const arrow = lang === 'en' ? '→' : '←'
                 <span class="chip">{tech}</span>
               ))}
             </div>
-            <div class="mt-6 flex flex-wrap gap-4">
+            <div class="mt-6 flex flex-wrap gap-3">
               {item.liveUrl && (
-                <a href={item.liveUrl} target="_blank" rel="noopener noreferrer" class="btn-secondary">
-                  {lang === 'en' ? 'Open Live Platform ↗' : 'فتح المنصة الحية ↗'}
+                <a href={item.liveUrl} target="_blank" rel="noopener noreferrer" class="btn-secondary text-xs">
+                  {lang === 'en' ? 'Open Live Platform' : 'فتح المنصة الحية'} ↗
                 </a>
               )}
               {item.playStoreUrl && (
-                <a href={item.playStoreUrl} target="_blank" rel="noopener noreferrer" class="btn-secondary">
-                  {lang === 'en' ? 'View on Google Play ↗' : 'عرض على Google Play ↗'}
+                <a href={item.playStoreUrl} target="_blank" rel="noopener noreferrer" class="btn-secondary text-xs">
+                  {lang === 'en' ? 'View on Google Play' : 'عرض على Google Play'} ↗
                 </a>
               )}
             </div>
@@ -291,26 +475,28 @@ const arrow = lang === 'en' ? '→' : '←'
             {item.layout === 'web' ? (
               <DeviceFrame
                 src={item.images[0].src}
-                alt={item.images[0].alt}
+                alt={lang === 'en' ? item.images[0].alt : `${item.name[lang]} — ${item.kind[lang]}`}
                 width={item.images[0].width}
                 height={item.images[0].height}
                 urlLabel={item.liveUrl?.replace(/^https?:\/\//, '').replace(/\/$/, '')}
               />
             ) : (
-              <div class="grid grid-cols-3 gap-3 border border-rule bg-paper p-3 sm:p-4" dir="ltr">
-                {item.images.map((img) => (
-                  <div class="overflow-hidden border border-rule bg-paper-alt">
-                    <img
-                      src={withBase(img.src)}
-                      alt={img.alt}
-                      width={img.width}
-                      height={img.height}
-                      loading="lazy"
-                      decoding="async"
-                      class="block h-auto w-full object-cover"
-                    />
-                  </div>
-                ))}
+              <div class="relative" dir="ltr">
+                <div class="grid grid-cols-3 gap-2 sm:gap-3">
+                  {item.images.map((img, imgIndex) => (
+                    <div class="overflow-hidden rounded-xl bg-paper-alt shadow-[0_16px_34px_-24px_rgba(26,20,13,0.5)]">
+                      <img
+                        src={withBase(img.src)}
+                        alt={lang === 'en' ? img.alt : `${item.name[lang]} — شاشة ${imgIndex + 1}`}
+                        width={img.width}
+                        height={img.height}
+                        loading="lazy"
+                        decoding="async"
+                        class="block h-auto w-full rounded-xl object-cover"
+                      />
+                    </div>
+                  ))}
+                </div>
               </div>
             )}
           </div>
@@ -321,11 +507,11 @@ const arrow = lang === 'en' ? '→' : '←'
 </section>
 
 <!-- ══ 03 · COMPLETE WORK INDEX ═════════════════════════════════════════════ -->
-<section class="container-swiss py-16 md:py-20">
-  <div class="flex flex-wrap items-end justify-between gap-4 border-b border-ink pb-5">
+<section class="container-swiss py-16 md:py-24">
+  <div class="flex flex-wrap items-end justify-between gap-5">
     <div>
-      <p class="meta-label">03 / {lang === 'en' ? 'Archive · 2021–2026' : 'سجل الأعمال · 2021–2026'}</p>
-      <h2 class="mt-2 text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
+      <p class="meta-label">04 / {lang === 'en' ? 'Archive · 2021–2026' : 'سجل الأعمال · 2021–2026'}</p>
+      <h2 class="mt-3 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
         {lang === 'en' ? 'Index of Shipped Systems' : 'فهرس الأنظمة والمشاريع'}
       </h2>
     </div>
@@ -334,92 +520,91 @@ const arrow = lang === 'en' ? '→' : '←'
     </a>
   </div>
 
-  <div class="mt-4 overflow-x-auto">
-    <table class="w-full border-collapse text-start text-sm">
-      <thead>
-        <tr class="border-b border-ink font-mono text-[11px] uppercase tracking-wider text-ink-muted">
-          <th class="py-3 pe-4 text-start font-medium">{lang === 'en' ? 'Year' : 'السنة'}</th>
-          <th class="py-3 pe-4 text-start font-medium">{lang === 'en' ? 'System' : 'النظام'}</th>
-          <th class="hidden py-3 pe-4 text-start font-medium md:table-cell">{lang === 'en' ? 'Domain' : 'المجال'}</th>
-          <th class="hidden py-3 pe-4 text-start font-medium lg:table-cell">{lang === 'en' ? 'Engineering Outcome' : 'المخرج الهندسي'}</th>
-          <th class="py-3 text-end font-medium">{lang === 'en' ? 'Proof' : 'الدليل'}</th>
-        </tr>
-      </thead>
-      <tbody class="divide-y divide-rule">
-        {WORK_INDEX.map((row) => (
-          <tr class="transition-colors hover:bg-paper-alt/80">
-            <td class="tabular-nums py-3.5 pe-4 font-mono text-xs text-ink-muted whitespace-nowrap">
-              {row.year}
-            </td>
-            <td class="py-3.5 pe-4 font-medium text-ink">
-              {row.name[lang]}
-              <span class="mt-0.5 block text-xs font-normal text-ink-muted lg:hidden">
-                {row.outcome[lang]}
-              </span>
-            </td>
-            <td class="hidden py-3.5 pe-4 font-mono text-xs text-ink-muted whitespace-nowrap md:table-cell">
-              {row.domain[lang]}
-            </td>
-            <td class="hidden py-3.5 pe-4 text-ink-soft lg:table-cell">
-              {row.outcome[lang]}
-            </td>
-            <td class="py-3.5 text-end font-mono text-xs whitespace-nowrap">
-              <div class="inline-flex items-center justify-end gap-3">
-                {row.caseStudySlug && (
-                  <a
-                    href={withBase(
-                      lang === 'ar' && (row.caseStudySlug === 'hawyati' || row.caseStudySlug === 'magic-linker')
-                        ? `/ar/work/${row.caseStudySlug}/`
-                        : `/work/${row.caseStudySlug}/`,
-                    )}
-                    class="text-accent underline hover:text-accent-dark"
-                  >
-                    {lang === 'en' ? 'Case Study' : 'الدراسة'}
-                  </a>
-                )}
-                {row.liveUrl && (
-                  <a href={row.liveUrl} target="_blank" rel="noopener noreferrer" class="text-ink underline hover:text-accent">
-                    {lang === 'en' ? 'Live ↗' : 'مباشر ↗'}
-                  </a>
-                )}
-                {row.playStoreUrl && (
-                  <a href={row.playStoreUrl} target="_blank" rel="noopener noreferrer" class="text-ink underline hover:text-accent">
-                    Play ↗
-                  </a>
-                )}
-                {!row.liveUrl && !row.playStoreUrl && !row.caseStudySlug && (
-                  <span class="text-ink-muted">NDA</span>
-                )}
-              </div>
-            </td>
+  <div class="reveal mt-10 border-y border-rule">
+    <div class="overflow-x-auto">
+      <table class="w-full border-collapse text-start text-sm">
+        <thead>
+          <tr class="border-b border-rule font-mono text-[11px] uppercase tracking-wider text-ink-muted">
+            <th class="py-3.5 pe-4 text-start font-medium">{lang === 'en' ? 'Year' : 'السنة'}</th>
+            <th class="py-3.5 pe-4 text-start font-medium">{lang === 'en' ? 'System' : 'النظام'}</th>
+            <th class="hidden py-3.5 pe-4 text-start font-medium md:table-cell">{lang === 'en' ? 'Domain' : 'المجال'}</th>
+            <th class="hidden py-3.5 pe-4 text-start font-medium lg:table-cell">{lang === 'en' ? 'Engineering Outcome' : 'المخرج الهندسي'}</th>
+            <th class="py-3.5 pe-5 text-end font-medium">{lang === 'en' ? 'Proof' : 'الدليل'}</th>
           </tr>
-        ))}
-      </tbody>
-    </table>
+        </thead>
+        <tbody class="divide-y divide-rule">
+          {WORK_INDEX.map((row) => (
+            <tr class="group transition-colors hover:bg-accent-tint/35">
+              <td class="tabular-nums py-3.5 pe-4 font-mono text-xs text-ink-muted whitespace-nowrap">
+                {row.year}
+              </td>
+              <td class="py-3.5 pe-4 font-medium text-ink">
+                {row.name[lang]}
+                <span class="mt-0.5 block text-xs font-normal text-ink-muted lg:hidden">
+                  {row.outcome[lang]}
+                </span>
+              </td>
+              <td class="hidden py-3.5 pe-4 font-mono text-xs text-ink-muted whitespace-nowrap md:table-cell">
+                {row.domain[lang]}
+              </td>
+              <td class="hidden py-3.5 pe-4 text-ink-soft lg:table-cell">
+                {row.outcome[lang]}
+              </td>
+              <td class="py-3.5 pe-5 text-end font-mono text-xs whitespace-nowrap">
+                <div class="inline-flex items-center justify-end gap-3">
+                  {row.caseStudySlug && (
+                    <a
+                      href={withBase(caseStudyHref(row.caseStudySlug))}
+                      class="text-accent-dark underline decoration-accent/35 underline-offset-4 transition-colors hover:text-[#9A3412] hover:decoration-current"
+                    >
+                      {lang === 'en' ? 'Case Study' : 'الدراسة'}
+                    </a>
+                  )}
+                  {row.liveUrl && (
+                    <a href={row.liveUrl} target="_blank" rel="noopener noreferrer" class="text-ink underline decoration-rule underline-offset-4 transition-colors hover:text-accent hover:decoration-accent">
+                      {lang === 'en' ? 'Live' : 'مباشر'} ↗
+                    </a>
+                  )}
+                  {row.playStoreUrl && (
+                    <a href={row.playStoreUrl} target="_blank" rel="noopener noreferrer" class="text-ink underline decoration-rule underline-offset-4 transition-colors hover:text-accent hover:decoration-accent">
+                      Play ↗
+                    </a>
+                  )}
+                  {!row.liveUrl && !row.playStoreUrl && !row.caseStudySlug && (
+                    <span class="text-ink-muted">NDA</span>
+                  )}
+                </div>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   </div>
 </section>
 
-<!-- ══ 04 · STACK I SHIP WITH (NO PERCENTAGE BARS) ══════════════════════════ -->
-<section class="border-t border-rule py-16 md:py-20">
+<!-- ══ 04 · STACK ═══════════════════════════════════════════════════════════ -->
+<section class="border-t border-rule py-16 md:py-24">
   <div class="container-swiss">
-    <div class="border-b border-ink pb-5">
-      <p class="meta-label">04 / {lang === 'en' ? 'Capabilities Tied to Proof' : 'تقنيات مرتبطة بمشاريع فعلية'}</p>
-      <h2 class="mt-2 text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
+    <div class="max-w-3xl">
+      <p class="meta-label">05 / {lang === 'en' ? 'Capabilities Tied to Proof' : 'تقنيات مرتبطة بمشاريع فعلية'}</p>
+      <h2 class="mt-3 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
         {lang === 'en' ? 'Stack I Ship In Production' : 'التقنيات التي أشحن بها أنظمة إنتاجية'}
       </h2>
     </div>
 
-    <div class="mt-10 grid gap-8 md:grid-cols-2">
-      {STACK_GROUPS.map((group) => (
-        <div class="border border-rule bg-paper-alt/50 p-6">
-          <h3 class="border-b border-rule pb-3 font-mono text-xs font-semibold uppercase tracking-wider text-ink">
-            {group.area[lang]}
-          </h3>
-          <ul class="mt-4 space-y-4">
+    <div class="mt-10 grid gap-x-10 gap-y-10 md:grid-cols-2">
+      {STACK_GROUPS.map((group, gi) => (
+        <div class="reveal border-t border-ink pt-5">
+          <div class="flex items-baseline gap-3">
+            <span class="font-mono text-xs text-accent-dark">0{gi + 1}</span>
+            <h3 class="text-lg font-semibold tracking-tight text-ink">{group.area[lang]}</h3>
+          </div>
+          <ul class="mt-4 space-y-3.5">
             {group.items.map((item) => (
-              <li>
-                <p class="font-medium text-ink" dir="ltr">{item.tech}</p>
-                <p class="mt-0.5 text-sm text-ink-muted">{item.shippedIn[lang]}</p>
+              <li class="group/item">
+                <p class="font-medium text-ink transition-colors group-hover/item:text-accent-dark" dir="ltr">{item.tech}</p>
+                <p class="mt-0.5 text-sm leading-relaxed text-ink-muted">{item.shippedIn[lang]}</p>
               </li>
             ))}
           </ul>
@@ -429,13 +614,13 @@ const arrow = lang === 'en' ? '→' : '←'
   </div>
 </section>
 
-<!-- ══ 05 · OPEN SOURCE (GITHUB) ════════════════════════════════════════════ -->
-<section class="border-t border-rule bg-paper-alt/45 py-16 md:py-20">
+<!-- ══ 05 · OPEN SOURCE ═════════════════════════════════════════════════════ -->
+<section class="border-t border-rule bg-paper-alt/50 py-16 md:py-24">
   <div class="container-swiss">
-    <div class="flex flex-wrap items-end justify-between gap-4 border-b border-ink pb-5">
+    <div class="flex flex-wrap items-end justify-between gap-5">
       <div>
-        <p class="meta-label">05 / {lang === 'en' ? 'Public Code' : 'كود مفتوح المصدر'}</p>
-        <h2 class="mt-2 text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
+        <p class="meta-label">06 / {lang === 'en' ? 'Public Code' : 'كود مفتوح المصدر'}</p>
+        <h2 class="mt-3 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
           {lang === 'en' ? 'Selected GitHub Repositories' : 'مشاريع مختارة على GitHub'}
         </h2>
       </div>
@@ -444,61 +629,102 @@ const arrow = lang === 'en' ? '→' : '←'
       </a>
     </div>
 
-    <div class="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+    <div class="mt-8 divide-y divide-rule border-y border-rule">
       {OPEN_SOURCE_REPOS.map((repo) => (
         <a
           href={repo.url}
           target="_blank"
           rel="noopener noreferrer"
-          class="group flex flex-col justify-between border border-rule bg-paper p-5 transition-colors hover:border-ink"
+          class="reveal group grid gap-3 py-5 transition-colors sm:grid-cols-12 sm:items-baseline sm:gap-6"
         >
-          <div>
-            <div class="flex items-start justify-between gap-2" dir="ltr">
-              <h3 class="font-mono text-sm font-semibold text-ink group-hover:text-accent">
-                {repo.name}
-              </h3>
-              <span class="font-mono text-xs text-ink-muted group-hover:text-accent">↗</span>
-            </div>
-            <p class="mt-3 text-sm leading-relaxed text-ink-soft">
-              {repo.summary[lang]}
-            </p>
-          </div>
-          <p class="mt-4 border-t border-rule pt-3 font-mono text-[11px] text-ink-muted" dir="ltr">
-            {repo.stack}
+          <h3 class="font-mono text-sm font-semibold text-ink transition-colors group-hover:text-accent-dark sm:col-span-4" dir="ltr">
+            {repo.name}
+          </h3>
+          <p class="text-sm leading-relaxed text-ink-soft sm:col-span-6">
+            {repo.summary[lang]}
           </p>
+          <div class="flex items-center justify-between gap-3 sm:col-span-2 sm:justify-end">
+            <span class="font-mono text-[10px] text-ink-muted" dir="ltr">{repo.stack}</span>
+            <span class="text-sm text-ink-muted transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent" aria-hidden="true">↗</span>
+          </div>
         </a>
       ))}
     </div>
   </div>
 </section>
 
-<!-- ══ 06 · PRINCIPLES & CLIENT FEEDBACK ════════════════════════════════════ -->
-<section class="container-swiss py-16 md:py-20">
-  <div class="border-b border-ink pb-5">
-    <p class="meta-label">06 / {lang === 'en' ? 'How I Work' : 'أسلوب العمل الهندسي'}</p>
-    <h2 class="mt-2 text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
+<!-- ══ 07 · ENGINEERING LAB ════════════════════════════════════════════════ -->
+<section class="container-swiss py-16 md:py-24">
+  <div class="surface-dark grain reveal overflow-hidden rounded-[2rem] p-6 sm:p-10">
+    <div class="grid gap-10 lg:grid-cols-12 lg:items-center">
+      <div class="lg:col-span-5">
+        <p class="meta-label text-gold">07 / {lang === 'en' ? 'Engineering Lab' : 'المختبر الهندسي'}</p>
+        <h2 class="mt-3 text-3xl font-semibold tracking-tight text-paper sm:text-4xl">
+          {lang === 'en' ? 'Small experiments, serious engineering.' : 'تجارب صغيرة، هندسة جدية.'}
+        </h2>
+        <p class="mt-3 text-sm leading-relaxed text-paper/65">
+          {lang === 'en'
+            ? 'WebGL, 3D and React islands isolated from the main bundle so the portfolio stays fast while the experiments stay weird.'
+            : 'تجارب WebGL و3D ومكوّنات React معزولة عن حزمة الموقع، عشان الموقع يفضل سريع والتجارب تفضل حرة.'}
+        </p>
+        <a href={withBase(`${prefix}/lab/`)} class="btn-primary mt-6">
+          {lang === 'en' ? 'Open the Lab' : 'افتح المختبر'} {arrow}
+        </a>
+      </div>
+      <div class="grid gap-8 sm:grid-cols-2 lg:col-span-7 lg:gap-0">
+        {labExperiments.map((exp, i) => (
+          <a href={withBase(exp.href)} class:list={['group flex flex-col justify-between py-2 transition-colors sm:px-6 lg:py-0', i === 0 ? 'lg:border-e lg:border-paper/10 lg:ps-0' : '']}>
+            <div>
+              <div class="flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.12em] text-gold/90">
+                <span>{exp.kind[lang]}</span>
+                <span class="text-paper/60 transition-all duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-gold" aria-hidden="true">↗</span>
+              </div>
+              <h3 class="mt-4 text-xl font-semibold tracking-tight text-paper">{exp.title}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-paper/65">{exp.desc[lang]}</p>
+            </div>
+            <div class="mt-5 flex flex-wrap gap-x-4 gap-y-1 border-t border-paper/10 pt-3 font-mono text-[10px] text-paper/60">
+              {exp.tags.map((tag) => (
+                <span dir="ltr">{tag}</span>
+              ))}
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 08 · PRINCIPLES & CLIENT FEEDBACK ════════════════════════════════════ -->
+<section class="container-swiss py-16 md:py-24">
+  <div class="max-w-3xl">
+    <p class="meta-label">08 / {lang === 'en' ? 'How I Work' : 'أسلوب العمل الهندسي'}</p>
+    <h2 class="mt-3 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
       {lang === 'en' ? 'Engineering Principles' : 'مبادئ ألتزم بها في كل نظام'}
     </h2>
   </div>
 
-  <div class="mt-10 grid gap-8 md:grid-cols-3">
+  <div class="mt-10 grid gap-x-10 gap-y-10 md:grid-cols-3">
     {PRINCIPLES.map((p) => (
-      <div class="border-t-2 border-ink pt-5">
-        <span class="font-mono text-xs font-semibold text-accent">{p.num}</span>
-        <h3 class="mt-2 text-lg font-semibold text-ink">{p.title[lang]}</h3>
+      <div class="reveal border-t border-ink pt-5">
+        <span class="font-mono text-xs font-semibold text-accent-dark">{p.num}</span>
+        <h3 class="mt-2.5 text-lg font-semibold tracking-tight text-ink">{p.title[lang]}</h3>
         <p class="mt-2.5 text-sm leading-relaxed text-ink-soft">{p.body[lang]}</p>
       </div>
     ))}
   </div>
 
-  <!-- Client Quotes -->
-  <div class="mt-20 border-t border-rule pt-14">
-    <p class="meta-label">{lang === 'en' ? 'Client Feedback (Mostaql & Direct Engagements)' : 'آراء عملاء (مستقل وتعاقدات مباشرة)'}</p>
-    <div class="mt-6 grid gap-6 md:grid-cols-3">
+  <!-- Client quotes -->
+  <div class="mt-20">
+    <div class="border-b border-rule pb-4">
+      <p class="meta-label">{lang === 'en' ? 'Client Feedback (Mostaql & Direct Engagements)' : 'آراء عملاء (مستقل وتعاقدات مباشرة)'}</p>
+    </div>
+    <div class="mt-8 divide-y divide-rule border-y border-rule">
       {CLIENT_QUOTES.map((q) => (
-        <blockquote class="flex flex-col justify-between border border-rule bg-paper-alt/50 p-6">
-          <p class="text-sm leading-relaxed text-ink">“{q.quote[lang]}”</p>
-          <footer class="mt-5 border-t border-rule pt-3 text-xs">
+        <blockquote class="reveal grid gap-4 py-7 md:grid-cols-12 md:items-baseline md:gap-8">
+          <p class="text-lg leading-relaxed text-ink md:col-span-9 sm:text-xl">
+            <span class="text-accent-dark" aria-hidden="true">“</span>{q.quote[lang]}<span class="text-accent-dark" aria-hidden="true">”</span>
+          </p>
+          <footer class="text-xs md:col-span-3 md:text-end">
             <span class="font-semibold text-ink">{q.author[lang]}</span>
             <span class="block text-ink-muted">{q.context[lang]}</span>
           </footer>
@@ -508,46 +734,48 @@ const arrow = lang === 'en' ? '→' : '←'
   </div>
 </section>
 
-<!-- ══ 07 · DUAL AUDIENCE CTA (RECRUITERS + FREELANCE) ══════════════════════ -->
-<section class="container-swiss pb-6">
-  <div class="grid gap-6 border-2 border-ink bg-paper-alt p-6 sm:p-10 md:grid-cols-2">
-    <div class="border-b border-rule pb-6 md:border-b-0 md:border-e md:pb-0 md:pe-8">
-      <p class="meta-label">{lang === 'en' ? 'Path A · Engineering Teams' : 'المسار الأول · شركات وفرق تقنية'}</p>
-      <h2 class="mt-2 text-2xl font-semibold tracking-tight text-ink">
-        {lang === 'en' ? 'Hiring a Senior Full-Stack Engineer?' : 'تبحث عن مهندس Senior للعمل عن بُعد؟'}
-      </h2>
-      <p class="mt-3 text-sm leading-relaxed text-ink-soft">
-        {lang === 'en'
-          ? '5 years across Laravel, Node.js, React, React Native & AI integrations. Remote from Egypt (UTC+2) with strong overlap for EU, UK & Gulf teams.'
-          : 'خبرة 5 سنوات في Laravel وNode.js وReact وReact Native وتكاملات الذكاء الاصطناعي. عمل عن بُعد من مصر بتوقيت متوافق تماماً مع الخليج وأوروبا.'}
-      </p>
-      <div class="mt-6 flex flex-wrap gap-3">
-        <a href={withBase(PROFILE.cvPath)} download="Ibrahim_Khaled_CV.pdf" class="btn-primary">
-          {lang === 'en' ? 'Download CV (PDF) ↓' : 'تحميل السيرة الذاتية ↓'}
-        </a>
-        <a href={PROFILE.linkedin} target="_blank" rel="noopener noreferrer" class="btn-secondary">
-          LinkedIn ↗
-        </a>
+<!-- ══ 07 · DUAL AUDIENCE CTA ══════════════════════════════════════════════ -->
+<section class="container-swiss pb-4">
+  <div class="surface-dark grain reveal overflow-hidden rounded-[2rem] p-6 sm:p-10">
+    <div class="grid gap-10 md:grid-cols-2 md:gap-0 md:divide-x md:divide-paper/10">
+      <div class="md:pe-10">
+        <p class="meta-label text-gold">{lang === 'en' ? 'Path A · Engineering Teams' : 'المسار الأول · شركات وفرق تقنية'}</p>
+        <h2 class="mt-3 text-2xl font-semibold tracking-tight text-paper sm:text-3xl">
+          {lang === 'en' ? 'Hiring a Senior Full-Stack Engineer?' : 'تبحث عن مهندس Senior للعمل عن بُعد؟'}
+        </h2>
+        <p class="mt-3 text-sm leading-relaxed text-paper/55">
+          {lang === 'en'
+            ? '5 years across Laravel, Node.js, React, React Native & AI integrations. Remote from Egypt (UTC+2) with strong overlap for EU, UK & Gulf teams.'
+            : 'خبرة 5 سنوات في Laravel وNode.js وReact وReact Native وتكاملات الذكاء الاصطناعي. عمل عن بُعد من مصر بتوقيت متوافق تماماً مع الخليج وأوروبا.'}
+        </p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a href={withBase(PROFILE.cvPath)} download="Ibrahim_Khaled_CV.pdf" class="btn-primary">
+            {lang === 'en' ? 'Download CV' : 'تحميل السيرة'} ↓
+          </a>
+          <a href={PROFILE.linkedin} target="_blank" rel="noopener noreferrer" class="btn-ghost-dark">
+            LinkedIn ↗
+          </a>
+        </div>
       </div>
-    </div>
 
-    <div class="md:ps-4">
-      <p class="meta-label">{lang === 'en' ? 'Path B · Founders & Clients' : 'المسار الثاني · مؤسسون وعملاء'}</p>
-      <h2 class="mt-2 text-2xl font-semibold tracking-tight text-ink">
-        {lang === 'en' ? 'Need a SaaS, Marketplace, or AI Build?' : 'تحتاج بناء منصة SaaS أو متجر أو تطبيق؟'}
-      </h2>
-      <p class="mt-3 text-sm leading-relaxed text-ink-soft">
-        {lang === 'en'
-          ? 'Fixed-scope milestones or monthly engineering retainers — with optional UI/UX partnership alongside Ali Salem when you need design + code together.'
-          : 'تنفيذ بمراحل واضحة وتسعير ثابت أو تعاقد شهري مرن — مع إمكانية شراكة تصميم UI/UX مع علي سالم إذا احتاج المشروع تصميماً وبرمجة معاً.'}
-      </p>
-      <div class="mt-6 flex flex-wrap gap-3">
-        <a href={withBase(`${prefix}/hire/`)} class="btn-primary">
-          {lang === 'en' ? 'Process & Engagement Models' : 'آلية العمل ونماذج التعاقد'} {arrow}
-        </a>
-        <a href={PROFILE.whatsapp} target="_blank" rel="noopener noreferrer" class="btn-secondary">
-          WhatsApp ↗
-        </a>
+      <div class="border-t border-paper/10 pt-8 md:border-t-0 md:pt-0 md:ps-10">
+        <p class="meta-label text-gold">{lang === 'en' ? 'Path B · Founders & Clients' : 'المسار الثاني · مؤسسون وعملاء'}</p>
+        <h2 class="mt-3 text-2xl font-semibold tracking-tight text-paper sm:text-3xl">
+          {lang === 'en' ? 'Need a SaaS, Marketplace, or AI Build?' : 'تحتاج بناء منصة SaaS أو متجر أو تطبيق؟'}
+        </h2>
+        <p class="mt-3 text-sm leading-relaxed text-paper/55">
+          {lang === 'en'
+            ? 'Fixed-scope milestones or monthly engineering retainers — with optional UI/UX partnership alongside Ali Salem when you need design + code together.'
+            : 'تنفيذ بمراحل واضحة وتسعير ثابت أو تعاقد شهري مرن — مع إمكانية شراكة تصميم UI/UX مع علي سالم إذا احتاج المشروع تصميماً وبرمجة معاً.'}
+        </p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a href={withBase(`${prefix}/hire/`)} class="btn-primary">
+            {lang === 'en' ? 'Process & Engagement' : 'آلية العمل والتعاقد'} {arrow}
+          </a>
+          <a href={PROFILE.whatsapp} target="_blank" rel="noopener noreferrer" class="btn-ghost-dark">
+            WhatsApp ↗
+          </a>
+        </div>
       </div>
     </div>
   </div>

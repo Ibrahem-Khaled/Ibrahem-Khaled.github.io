@@ -7,6 +7,7 @@ interface Props {
 }
 
 const { lang } = Astro.props
+const prefix = lang === 'ar' ? '/ar' : ''
 
 const models = [
   {
@@ -84,39 +85,100 @@ const processSteps = [
     },
   },
 ]
+
+const bestFit = [
+  { en: 'Multi-tenant SaaS, ERP/CRM, marketplaces, and payment-heavy platforms.', ar: 'منصات SaaS متعددة المستأجرين، ERP/CRM، والأسواق الإلكترونية وأنظمة الدفع.' },
+  { en: 'Web + React Native mobile apps needing one accountable lead engineer.', ar: 'مشاريع تجمع الويب وتطبيق الموبايل (React Native) وتحتاج مهندساً واحداً مسؤولاً.' },
+  { en: 'Teams wanting to self-host LLMs (Qwen) or build real AI agents without runaway API bills.', ar: 'فرق تريد استضافة نماذج AI محلياً (Qwen) أو بناء وكلاء ذكيين بتكلفة منضبطة.' },
+  { en: 'Founders who also need UI/UX design — available via partnership with Ali Salem.', ar: 'مؤسسون يحتاجون تصميم UI/UX + برمجة معاً (عبر شراكتي مع المصمم علي سالم).' },
+]
+
+const notFit = [
+  { en: 'Quick 2-day WordPress/Wix template edits or no-code brochure sites.', ar: 'تعديلات قوالب WordPress السريعة أو مواقع تعريفية جاهزة في يومين.' },
+  { en: 'Projects with no defined owner or undefined scope looking only for the lowest hourly bid.', ar: 'مشاريع تبحث عن أرخص سعر ممكن على حساب جودة قواعد البيانات والأمان.' },
+]
+
+const faqs = [
+  {
+    q: { en: 'What time zones do you work across?', ar: 'إيه التوقيتات اللي تشتغل بها؟' },
+    a: {
+      en: 'I am based in Egypt (UTC+2), which gives strong overlap with Gulf, European and UK teams. I keep a few early hours for US-based async collaboration.',
+      ar: 'أنا في مصر (UTC+2)، وده بيدي توافق قوي مع فرق الخليج وأوروبا وبريطانيا. بخصص ساعات مبكرة للتعاون async مع فرق أمريكا.',
+    },
+  },
+  {
+    q: { en: 'How do payments and contracts work?', ar: 'الدفع والعقد بيتم إزاي؟' },
+    a: {
+      en: 'Fixed-scope builds are milestone-based with a deposit before kickoff. Retainers are invoiced monthly. I share a written scope, dates and deliverables before any code starts.',
+      ar: 'المشاريع محددة النطاق بتتقسم لمراحل مع دفعة مقدمة قبل البدء. التعاقد الشهري بيتفوتر كل شهر. وبشارك نطاق مكتوب وتواريخ وتسليمات قبل أي كود.',
+    },
+  },
+  {
+    q: { en: 'Can you work under NDA?', ar: 'تقدر تشتغل تحت NDA؟' },
+    a: {
+      en: 'Yes. Several case studies are already anonymized, and I can keep client names, schemas and screenshots private while still documenting the architecture decisions.',
+      ar: 'أيوه. عندي دراسات حالة متعقمة بالفعل، وأقدر أحافظ على سرية أسماء العملاء وقواعد البيانات والشاشات مع توثيق القرارات المعمارية.',
+    },
+  },
+  {
+    q: { en: 'Do I own the code and infrastructure?', ar: 'الكود والبنية التحتية ملكي؟' },
+    a: {
+      en: 'Yes. You get full Git ownership, deployment scripts, environment docs and a handover session. I do not lock clients into private dependencies.',
+      ar: 'أيوه. بتاخد ملكية كاملة للـ Git وسكربتات النشر وتوثيق البيئة وجلسة تسليم. ومش باحبس العميل في تبعيات خاصة.',
+    },
+  },
+  {
+    q: { en: 'Do you offer maintenance after launch?', ar: 'بتوفر صيانة بعد الإطلاق؟' },
+    a: {
+      en: 'Yes, optional SLA maintenance is available. I maintained an IPTV production platform for a full year after launch, so post-release support is part of how I work.',
+      ar: 'أيوه، في صيانة اختيارية بـ SLA. أنا صنت منصة IPTV سنة كاملة بعد الإطلاق، فالدعم بعد النشر جزء من شغلي.',
+    },
+  },
+  {
+    q: { en: 'How do we start?', ar: 'نبدأ إزاي؟' },
+    a: {
+      en: 'Send a short brief through the form below or WhatsApp. We do a 30-minute scoping call, and within 48 hours you get a milestone plan with fixed pricing tied to deliverables.',
+      ar: 'ابعت ملخص قصير من الفورم تحت أو واتساب. نعمل جلسة تحليل 30 دقيقة، وخلال 48 ساعة بتاخد خطة مراحل بتسعير ثابت مرتبط بالتسليمات.',
+    },
+  },
+]
 ---
 
 <section class="container-swiss pt-12 pb-16 md:pt-16">
-  <div class="border-b border-ink pb-8">
+  <div class="border-b border-rule pb-10">
     <p class="meta-label">{lang === 'en' ? 'Engagement & Hiring' : 'التعاقد والتوظيف'}</p>
-    <h1 class="mt-2 max-w-3xl text-3xl font-semibold tracking-tight text-ink sm:text-5xl sm:leading-[1.1]">
-      {lang === 'en'
-        ? 'Clear scope, measurable engineering, and zero handoff gaps.'
-        : 'نطاق واضح، هندسة قابلة للقياس، ومسؤولية كاملة حتى الإطلاق.'}
+    <h1 class="mt-3 max-w-4xl text-4xl font-semibold leading-[1.1] tracking-tight text-ink sm:text-6xl sm:leading-[1.03]">
+      {lang === 'en' ? (
+        <>Clear scope, measurable engineering, and <span class="text-gradient-warm">zero handoff gaps.</span></>
+      ) : (
+        <>نطاق واضح، هندسة قابلة للقياس، و<span class="text-gradient-warm">مسؤولية كاملة حتى الإطلاق.</span></>
+      )}
     </h1>
-    <p class="mt-4 max-w-2xl text-base text-ink-soft">
+    <p class="mt-5 max-w-2xl text-base leading-relaxed text-ink-soft">
       {lang === 'en'
         ? 'Whether you are hiring for a Senior Full-Stack remote role or commissioning a custom SaaS, marketplace, mobile app, or AI build — here is exactly how we work together.'
         : 'سواء كنت تبحث عن مهندس أول للانضمام لفريقك عن بُعد، أو تريد تنفيذ منصة SaaS أو متجر أو تطبيق موبايل — إليك بالضبط كيف نعمل معاً.'}
     </p>
   </div>
 
-  <!-- Engagement Models -->
-  <div class="mt-12 grid gap-6 lg:grid-cols-3">
-    {models.map((m) => (
-      <div class="flex flex-col justify-between border border-ink bg-paper-alt/50 p-6">
+  <!-- Engagement models -->
+  <div class="mt-12 grid gap-5 lg:grid-cols-3">
+    {models.map((m, i) => (
+      <div class:list={['reveal flex flex-col justify-between rounded-[1.5rem] border bg-paper p-6 transition-colors duration-300', i === 1 ? 'border-accent/40 shadow-[0_24px_50px_-38px_rgba(234,88,12,0.55)]' : 'border-rule hover:border-accent/40']}>
         <div>
-          <div class="flex items-center justify-between font-mono text-xs text-ink-muted">
-            <span class="font-semibold text-accent">{m.num}</span>
-            <span>{m.timeline[lang]}</span>
+          <div class="flex items-center justify-between gap-3">
+            <span class="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-gold via-accent to-accent-dark font-mono text-xs font-semibold text-night">{m.num}</span>
+            <span class="chip">{m.timeline[lang]}</span>
           </div>
-          <h2 class="mt-3 text-xl font-semibold text-ink">{m.title[lang]}</h2>
+          <h2 class="mt-4 text-xl font-semibold tracking-tight text-ink">{m.title[lang]}</h2>
           <p class="mt-3 text-sm leading-relaxed text-ink-soft">{m.desc[lang]}</p>
         </div>
-        <ul class="mt-6 space-y-2 border-t border-rule pt-4 text-xs text-ink-soft">
+        <ul class="mt-6 space-y-2.5 border-t border-rule pt-4 text-xs text-ink-soft">
           {m.deliverables[lang].map((item) => (
-            <li class="flex gap-2">
-              <span class="font-mono text-accent">—</span>
+            <li class="flex gap-2.5">
+              <svg class="mt-0.5 h-3.5 w-3.5 shrink-0 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                <path d="m5 12 5 5L20 7" />
+              </svg>
               <span>{item}</span>
             </li>
           ))}
@@ -125,141 +187,167 @@ const processSteps = [
     ))}
   </div>
 
-  <!-- Good Fit vs Not a Fit (Honesty builds trust) -->
-  <div class="mt-16 grid gap-6 border-y border-rule py-12 md:grid-cols-2">
-    <div>
-      <p class="meta-label text-accent">{lang === 'en' ? 'Best Fit' : 'متى أكون الخيار الأفضل'}</p>
-      <ul class="mt-4 space-y-2.5 text-sm text-ink-soft">
-        <li>• {lang === 'en' ? 'Multi-tenant SaaS, ERP/CRM, marketplaces, and payment-heavy platforms.' : 'منصات SaaS متعددة المستأجرين، ERP/CRM، والأسواق الإلكترونية وأنظمة الدفع.'}</li>
-        <li>• {lang === 'en' ? 'Web + React Native mobile apps needing one accountable lead engineer.' : 'مشاريع تجمع الويب وتطبيق الموبايل (React Native) وتحتاج مهندساً واحداً مسؤولاً.'}</li>
-        <li>• {lang === 'en' ? 'Teams wanting to self-host LLMs (Qwen) or build real AI agents without runaway API bills.' : 'فرق تريد استضافة نماذج AI محلياً (Qwen) أو بناء وكلاء ذكيين بتكلفة منضبطة.'}</li>
-        <li>• {lang === 'en' ? 'Founders who also need UI/UX design — available via partnership with Ali Salem.' : 'مؤسسون يحتاجون تصميم UI/UX + برمجة معاً (عبر شراكتي مع المصمم علي سالم).'}</li>
+  <!-- Best fit vs not a fit -->
+  <div class="mt-16 grid gap-5 md:grid-cols-2">
+    <div class="rounded-[1.5rem] border border-accent/30 bg-accent-tint/50 p-6 sm:p-7">
+      <p class="meta-label text-accent-dark">{lang === 'en' ? 'Best Fit' : 'متى أكون الخيار الأفضل'}</p>
+      <ul class="mt-4 space-y-3 text-sm leading-relaxed text-ink-soft">
+        {bestFit.map((item) => (
+          <li class="flex gap-2.5">
+            <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true"></span>
+            <span>{item[lang]}</span>
+          </li>
+        ))}
       </ul>
     </div>
-    <div class="border-t border-rule pt-6 md:border-t-0 md:border-s md:pt-0 md:ps-8">
+    <div class="rounded-[1.5rem] border border-rule bg-paper-alt/50 p-6 sm:p-7">
       <p class="meta-label">{lang === 'en' ? 'Probably Not a Fit' : 'متى لا أكون الخيار المناسب'}</p>
-      <ul class="mt-4 space-y-2.5 text-sm text-ink-muted">
-        <li>• {lang === 'en' ? 'Quick 2-day WordPress/Wix template edits or no-code brochure sites.' : 'تعديلات قوالب WordPress السريعة أو مواقع تعريفية جاهزة في يومين.'}</li>
-        <li>• {lang === 'en' ? 'Projects with no defined owner or undefined scope looking only for the lowest hourly bid.' : 'مشاريع تبحث عن أرخص سعر ممكن على حساب جودة قواعد البيانات والأمان.'}</li>
+      <ul class="mt-4 space-y-3 text-sm leading-relaxed text-ink-muted">
+        {notFit.map((item) => (
+          <li class="flex gap-2.5">
+            <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-ink-muted/50" aria-hidden="true"></span>
+            <span>{item[lang]}</span>
+          </li>
+        ))}
       </ul>
     </div>
   </div>
 
-  <!-- 4-Step Process -->
+  <!-- Process -->
   <div class="mt-16">
     <p class="meta-label">{lang === 'en' ? 'Delivery Cadence' : 'مسار التنفيذ'}</p>
-    <h2 class="mt-2 text-2xl font-semibold tracking-tight text-ink">
+    <h2 class="mt-3 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
       {lang === 'en' ? 'How a Project Moves From Brief to Production' : 'كيف ننتقل من الفكرة إلى الإطلاق الفعلي'}
     </h2>
-    <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+    <div class="mt-9 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
       {processSteps.map((s) => (
-        <div class="border-t-2 border-ink pt-4">
-          <span class="font-mono text-xs font-semibold text-accent">{s.step}</span>
-          <h3 class="mt-2 text-base font-semibold text-ink">{s.title[lang]}</h3>
-          <p class="mt-2 text-sm leading-relaxed text-ink-soft">{s.body[lang]}</p>
+        <div class="group relative overflow-hidden rounded-[1.5rem] border border-rule bg-paper p-6 transition-colors before:pointer-events-none before:absolute before:-end-1 before:-top-5 before:font-mono before:text-6xl before:font-semibold before:leading-none before:text-paper-alt before:transition-colors before:content-[attr(data-step)] hover:border-accent/40 group-hover:before:text-accent-tint" data-step={s.step}>
+          <span class="relative font-mono text-xs font-semibold text-accent-dark">{s.step}</span>
+          <h3 class="relative mt-2 text-base font-semibold text-ink">{s.title[lang]}</h3>
+          <p class="relative mt-2 text-sm leading-relaxed text-ink-soft">{s.body[lang]}</p>
         </div>
       ))}
     </div>
   </div>
 
-  <!-- Direct Contact + Instant Brief Builder -->
-  <div id="contact" class="mt-20 grid gap-10 border-2 border-ink bg-paper-alt p-6 sm:p-10 lg:grid-cols-12">
-    <div class="lg:col-span-5">
-      <p class="meta-label">{lang === 'en' ? 'Start the Conversation' : 'ابدأ التواصل الآن'}</p>
-      <h2 class="mt-2 text-2xl font-semibold tracking-tight text-ink">
-        {lang === 'en' ? 'Direct Channels' : 'قنوات التواصل المباشرة'}
-      </h2>
-      <p class="mt-3 text-sm leading-relaxed text-ink-soft">
-        {lang === 'en'
-          ? 'No contact forms that vanish into void. Message me directly on WhatsApp or email — I typically respond within a few hours (UTC+2).'
-          : 'بدون نماذج تختفي بلا رد. تواصل معي مباشرة عبر واتساب أو البريد الإلكتروني — أرد عادةً خلال ساعات قليلة.'}
-      </p>
-
-      <dl class="mt-6 space-y-4 border-t border-rule pt-5 text-sm">
-        <div>
-          <dt class="meta-label">Email</dt>
-          <dd class="mt-1 font-mono">
-            <a href={`mailto:${PROFILE.email}`} class="underline hover:text-accent" dir="ltr">{PROFILE.email}</a>
-          </dd>
-        </div>
-        <div>
-          <dt class="meta-label">WhatsApp / Phone</dt>
-          <dd class="mt-1 font-mono">
-            <a href={PROFILE.whatsapp} target="_blank" rel="noopener noreferrer" class="underline hover:text-accent" dir="ltr">
-              {PROFILE.phoneDisplay} ↗
-            </a>
-          </dd>
-        </div>
-        <div>
-          <dt class="meta-label">Profiles</dt>
-          <dd class="mt-1 flex gap-4 font-mono text-xs">
-            <a href={PROFILE.linkedin} target="_blank" rel="noopener noreferrer" class="underline hover:text-accent">LinkedIn ↗</a>
-            <a href={PROFILE.github} target="_blank" rel="noopener noreferrer" class="underline hover:text-accent">GitHub ↗</a>
-            <a href={withBase(PROFILE.cvPath)} download="Ibrahim_Khaled_CV.pdf" class="underline hover:text-accent">CV PDF ↓</a>
-          </dd>
-        </div>
-      </dl>
+  <!-- FAQ -->
+  <div id="faq" class="mt-16">
+    <p class="meta-label">{lang === 'en' ? 'FAQ' : 'الأسئلة الشائعة'}</p>
+    <h2 class="mt-3 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+      {lang === 'en' ? 'Questions before we start' : 'أسئلة قبل ما نبدأ'}
+    </h2>
+    <div class="mt-8 divide-y divide-rule border-y border-rule">
+      {faqs.map((faq) => (
+        <details class="group py-5">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-start font-medium text-ink [&::-webkit-details-marker]:hidden">
+            <span>{faq.q[lang]}</span>
+            <span class="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-rule text-ink-muted transition-colors group-open:rotate-45 group-open:border-accent group-open:bg-accent group-open:text-white" aria-hidden="true">+</span>
+          </summary>
+          <p class="mt-3 max-w-3xl text-sm leading-relaxed text-ink-soft">{faq.a[lang]}</p>
+        </details>
+      ))}
     </div>
+  </div>
 
-    <!-- Structured Brief Builder (launches pre-filled WhatsApp or Email) -->
-    <div class="border-t border-rule pt-8 lg:col-span-7 lg:border-t-0 lg:border-s lg:pt-0 lg:ps-10">
-      <p class="meta-label">{lang === 'en' ? 'Quick Project / Role Brief' : 'ملخص سريع للمشروع أو الوظيفة'}</p>
-      <form id="brief-form" class="mt-4 space-y-4" data-email={PROFILE.email} data-wa={PROFILE.whatsapp}>
-        <div class="grid gap-4 sm:grid-cols-2">
+  <!-- Contact + brief builder -->
+  <div id="contact" class="surface-dark grain mt-20 overflow-hidden rounded-[2rem] p-6 sm:p-10">
+    <div class="grid gap-10 lg:grid-cols-12">
+      <div class="lg:col-span-5">
+        <p class="meta-label text-gold">{lang === 'en' ? 'Start the Conversation' : 'ابدأ التواصل الآن'}</p>
+        <h2 class="mt-3 text-2xl font-semibold tracking-tight text-paper sm:text-3xl">
+          {lang === 'en' ? 'Direct Channels' : 'قنوات التواصل المباشرة'}
+        </h2>
+        <p class="mt-3 text-sm leading-relaxed text-paper/65">
+          {lang === 'en'
+            ? 'No contact forms that vanish into void. Message me directly on WhatsApp or email — I typically respond within a few hours (UTC+2).'
+            : 'بدون نماذج تختفي بلا رد. تواصل معي مباشرة عبر واتساب أو البريد الإلكتروني — أرد عادةً خلال ساعات قليلة.'}
+        </p>
+
+        <div class="mt-6 space-y-3">
+          <a href={`mailto:${PROFILE.email}`} class="group flex items-center justify-between gap-3 rounded-2xl border border-paper/10 bg-paper/5 px-4 py-3 transition-colors hover:border-gold/40 hover:bg-paper/10">
+            <span class="min-w-0">
+              <span class="meta-label block text-paper/55">{lang === 'en' ? 'Email' : 'البريد الإلكتروني'}</span>
+              <span class="mt-0.5 block truncate font-mono text-sm text-paper" dir="ltr">{PROFILE.email}</span>
+            </span>
+            <span class="text-paper/55 transition-colors group-hover:text-gold" aria-hidden="true">↗</span>
+          </a>
+          <a href={PROFILE.whatsapp} target="_blank" rel="noopener noreferrer" class="group flex items-center justify-between gap-3 rounded-2xl border border-paper/10 bg-paper/5 px-4 py-3 transition-colors hover:border-gold/40 hover:bg-paper/10">
+            <span class="min-w-0">
+              <span class="meta-label block text-paper/55">{lang === 'en' ? 'WhatsApp / Phone' : 'واتساب / الهاتف'}</span>
+              <span class="mt-0.5 block font-mono text-sm text-paper" dir="ltr">{PROFILE.phoneDisplay}</span>
+            </span>
+            <span class="text-paper/55 transition-colors group-hover:text-gold" aria-hidden="true">↗</span>
+          </a>
+          <div class="flex flex-wrap items-center gap-2 pt-1">
+            <a href={PROFILE.linkedin} target="_blank" rel="noopener noreferrer" class="rounded-full border border-paper/15 px-3 py-1.5 font-mono text-[11px] text-paper/60 transition-colors hover:border-gold/40 hover:text-gold">LinkedIn ↗</a>
+            <a href={PROFILE.github} target="_blank" rel="noopener noreferrer" class="rounded-full border border-paper/15 px-3 py-1.5 font-mono text-[11px] text-paper/60 transition-colors hover:border-gold/40 hover:text-gold">GitHub ↗</a>
+            <a href={withBase(PROFILE.cvPath)} download="Ibrahim_Khaled_CV.pdf" class="rounded-full border border-paper/15 px-3 py-1.5 font-mono text-[11px] text-paper/60 transition-colors hover:border-gold/40 hover:text-gold">
+              {lang === 'en' ? 'CV PDF ↓' : 'السيرة الذاتية ↓'}
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Brief builder -->
+      <div class="border-t border-paper/10 pt-8 lg:col-span-7 lg:border-t-0 lg:border-s lg:pt-0 lg:ps-10">
+        <p class="meta-label text-paper/55">{lang === 'en' ? 'Quick Project / Role Brief' : 'ملخص سريع للمشروع أو الوظيفة'}</p>
+        <form id="brief-form" class="mt-4 space-y-4" data-email={PROFILE.email} data-wa={PROFILE.whatsapp} data-lang={lang}>
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label for="brief-name" class="block font-mono text-[11px] uppercase tracking-[0.12em] text-paper/60">
+                {lang === 'en' ? 'Your Name' : 'الاسم'}
+              </label>
+              <input
+                id="brief-name"
+                name="name"
+                type="text"
+                required
+                placeholder={lang === 'en' ? 'Ahmed / Engineering Manager' : 'الاسم أو الشركة'}
+                class="mt-1.5 w-full rounded-xl border border-paper/15 bg-paper/5 px-3.5 py-2.5 text-sm text-paper placeholder:text-paper/45 transition focus:border-gold focus:bg-paper/10 focus:outline-none focus:ring-2 focus:ring-gold/20"
+              />
+            </div>
+            <div>
+              <label for="brief-type" class="block font-mono text-[11px] uppercase tracking-[0.12em] text-paper/60">
+                {lang === 'en' ? 'Engagement Type' : 'نوع التواصل'}
+              </label>
+              <select
+                id="brief-type"
+                name="type"
+                class="mt-1.5 w-full rounded-xl border border-paper/15 bg-paper/5 px-3.5 py-2.5 text-sm text-paper transition [color-scheme:dark] focus:border-gold focus:bg-paper/10 focus:outline-none focus:ring-2 focus:ring-gold/20"
+              >
+                <option value="Senior Remote Role">{lang === 'en' ? 'Senior Remote Role' : 'وظيفة Senior عن بُعد'}</option>
+                <option value="Full Product / SaaS Build">{lang === 'en' ? 'Full Product / SaaS Build' : 'بناء منصة SaaS أو منتج كامل'}</option>
+                <option value="Mobile App (React Native)">{lang === 'en' ? 'Mobile App (React Native)' : 'تطبيق موبايل (React Native)'}</option>
+                <option value="AI / Self-Hosted LLM">{lang === 'en' ? 'AI / Self-Hosted LLM' : 'ذكاء اصطناعي / نموذج LLM محلي'}</option>
+                <option value="Architecture / Audit">{lang === 'en' ? 'Architecture / Performance Audit' : 'مراجعة معمارية أو أداء'}</option>
+              </select>
+            </div>
+          </div>
+
           <div>
-            <label for="brief-name" class="block font-mono text-xs text-ink-muted">
-              {lang === 'en' ? 'Your Name' : 'الاسم'}
+            <label for="brief-details" class="block font-mono text-[11px] uppercase tracking-[0.12em] text-paper/60">
+              {lang === 'en' ? 'What are we building or solving? (Include timeline if known)' : 'ما الذي نريد بناءه أو حله؟ (مع المدة المتوقعة إن وجدت)'}
             </label>
-            <input
-              id="brief-name"
-              name="name"
-              type="text"
+            <textarea
+              id="brief-details"
+              name="details"
+              rows="4"
               required
-              placeholder={lang === 'en' ? 'Ahmed / Engineering Manager' : 'الاسم أو الشركة'}
-              class="mt-1.5 w-full border border-rule bg-paper px-3 py-2 text-sm text-ink focus:border-ink focus:outline-none"
-            />
+              placeholder={lang === 'en' ? 'Brief overview of the system, constraints, or role...' : 'وصف مختصر للمشروع أو المتطلبات التقنية...'}
+              class="mt-1.5 w-full rounded-xl border border-paper/15 bg-paper/5 px-3.5 py-2.5 text-sm text-paper placeholder:text-paper/45 transition focus:border-gold focus:bg-paper/10 focus:outline-none focus:ring-2 focus:ring-gold/20"
+            ></textarea>
           </div>
-          <div>
-            <label for="brief-type" class="block font-mono text-xs text-ink-muted">
-              {lang === 'en' ? 'Engagement Type' : 'نوع التواصل'}
-            </label>
-            <select
-              id="brief-type"
-              name="type"
-              class="mt-1.5 w-full border border-rule bg-paper px-3 py-2 text-sm text-ink focus:border-ink focus:outline-none"
-            >
-              <option value="Senior Remote Role">{lang === 'en' ? 'Senior Remote Role' : 'وظيفة Senior عن بُعد'}</option>
-              <option value="Full Product / SaaS Build">{lang === 'en' ? 'Full Product / SaaS Build' : 'بناء منصة SaaS أو منتج كامل'}</option>
-              <option value="Mobile App (React Native)">{lang === 'en' ? 'Mobile App (React Native)' : 'تطبيق موبايل (React Native)'}</option>
-              <option value="AI / Self-Hosted LLM">{lang === 'en' ? 'AI / Self-Hosted LLM' : 'ذكاء اصطناعي / نموذج LLM محلي'}</option>
-              <option value="Architecture / Audit">{lang === 'en' ? 'Architecture / Performance Audit' : 'مراجعة معمارية أو أداء'}</option>
-            </select>
+
+          <div class="flex flex-wrap gap-3 pt-1">
+            <button type="submit" data-channel="whatsapp" class="btn-primary">
+              {lang === 'en' ? 'Send via WhatsApp' : 'إرسال عبر واتساب'} ↗
+            </button>
+            <button type="submit" data-channel="email" class="btn-ghost-dark">
+              {lang === 'en' ? 'Open in Email' : 'إرسال عبر البريد'} ↗
+            </button>
           </div>
-        </div>
-
-        <div>
-          <label for="brief-details" class="block font-mono text-xs text-ink-muted">
-            {lang === 'en' ? 'What are we building or solving? (Include timeline if known)' : 'ما الذي نريد بناءه أو حله؟ (مع المدة المتوقعة إن وجدت)'}
-          </label>
-          <textarea
-            id="brief-details"
-            name="details"
-            rows="4"
-            required
-            placeholder={lang === 'en' ? 'Brief overview of the system, constraints, or role...' : 'وصف مختصر للمشروع أو المتطلبات التقنية...'}
-            class="mt-1.5 w-full border border-rule bg-paper px-3 py-2 text-sm text-ink focus:border-ink focus:outline-none"
-          ></textarea>
-        </div>
-
-        <div class="flex flex-wrap gap-3 pt-1">
-          <button type="submit" data-channel="whatsapp" class="btn-primary">
-            {lang === 'en' ? 'Send via WhatsApp ↗' : 'إرسال عبر واتساب ↗'}
-          </button>
-          <button type="submit" data-channel="email" class="btn-secondary">
-            {lang === 'en' ? 'Open in Email ↗' : 'إرسال عبر البريد ↗'}
-          </button>
-        </div>
-      </form>
+        </form>
+      </div>
     </div>
   </div>
 </section>
@@ -284,10 +372,16 @@ const processSteps = [
 
       const email = form.getAttribute('data-email') || ''
       const wa = form.getAttribute('data-wa') || ''
-      const body = `Hi Ibrahim,\n\nName: ${name}\nTopic: ${type}\n\n${details}`
+      const isArabic = form.getAttribute('data-lang') === 'ar'
+      const body = isArabic
+        ? `مرحباً إبراهيم،\n\nالاسم: ${name}\nالموضوع: ${type}\n\n${details}`
+        : `Hi Ibrahim,\n\nName: ${name}\nTopic: ${type}\n\n${details}`
+      const subject = isArabic
+        ? `[${type}] استفسار من ${name}`
+        : `[${type}] Inquiry from ${name}`
 
       if (activeChannel === 'email') {
-        const mailto = `mailto:${email}?subject=${encodeURIComponent(`[${type}] Inquiry from ${name}`)}&body=${encodeURIComponent(body)}`
+        const mailto = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
         window.location.href = mailto
       } else {
         window.open(`${wa}?text=${encodeURIComponent(body)}`, '_blank', 'noopener,noreferrer')

@@ -1,0 +1,13 @@
+---
+import Base from '../../../layouts/Base.astro'
+import LabView from '../../../components/LabView.astro'
+import { PROFILE } from '../../../data/profile'
+---
+
+<Base
+  lang="ar"
+  title={`المختبر الهندسي — ${PROFILE.name.ar}`}
+  description="تجارب تفاعلية بـ WebGL وThree.js وتوليد صوتي، مبنية كجزر عميل معزولة."
+>
+  <LabView lang="ar" />
+</Base>

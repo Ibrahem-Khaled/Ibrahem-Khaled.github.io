@@ -1,0 +1,81 @@
+---
+import { withBase, type Locale } from '../utils/paths'
+
+interface Props {
+  lang: Locale
+}
+
+const { lang } = Astro.props
+const prefix = lang === 'ar' ? '/ar' : ''
+const arrow = lang === 'en' ? '→' : '←'
+
+const experiments = [
+  {
+    num: '01',
+    kind: { en: 'Three.js / React Three Fiber', ar: 'Three.js / React Three Fiber' },
+    badge: { en: 'WebGL · Zero Audio Assets', ar: 'WebGL · بدون ملفات صوت' },
+    title: { en: 'BUG WARS — 3D FPS', ar: 'BUG WARS — لعبة تصويب 3D' },
+    desc: {
+      en: 'A browser-based 3D first-person shooter where you defend a mainframe against SyntaxErrors, Memory Leaks, and the LEGACY_CODE boss. Built with React Three Fiber, Zustand state management, and 100% procedural Web Audio synthesis (zero external sound files).',
+      ar: 'لعبة تصويب ثلاثية الأبعاد داخل المتصفح تدافع فيها عن السيرفر الرئيسي ضد أخطاء الأكواد وتسريبات الذاكرة وزعيم الكود القديم. مبنية بـ React Three Fiber وZustand وتوليد صوتي كامل عبر Web Audio بدون أي ملفات صوت خارجية.',
+    },
+    tags: ['Three.js', '@react-three/fiber', 'Zustand', 'Web Audio API'],
+    href: `${prefix}/lab/bug-wars/`,
+    cta: { en: 'Launch 3D Arena', ar: 'ابدأ الساحة ثلاثية الأبعاد' },
+    primary: true,
+  },
+  {
+    num: '02',
+    kind: { en: 'Minimax / React Island', ar: 'Minimax / جزيرة React' },
+    badge: { en: 'Interactive', ar: 'تفاعلية' },
+    title: { en: 'Tic-Tac-Toe Duel', ar: 'تحدي إكس أو' },
+    desc: {
+      en: 'A minimal, keyboard-accessible React island demonstrating isolated client hydration inside a static Astro page.',
+      ar: 'لعبة مصغرة مبنية كمكوّن React معزول داخل صفحة Astro ثابتة، تدعم لوحة المفاتيح وتوضح فكرة الـ hydration الجزئي.',
+    },
+    tags: ['React 19', 'Astro Island', 'TypeScript'],
+    href: `${prefix}/lab/tic-tac-toe/`,
+    cta: { en: 'Open Game', ar: 'افتح اللعبة' },
+    primary: false,
+  },
+]
+---
+
+<section class="container-swiss pt-12 pb-16 md:pt-16">
+  <div class="border-b border-rule pb-8">
+    <p class="meta-label">{lang === 'en' ? 'Engineering Lab · Side Experiments' : 'مختبر الهندسة · تجارب جانبية'}</p>
+    <h1 class="mt-3 text-4xl font-semibold leading-[1.08] tracking-tight text-ink sm:text-6xl">
+      {lang === 'en' ? 'Interactive Experiments' : 'تجارب تفاعلية'}
+    </h1>
+    <p class="mt-5 max-w-2xl text-base leading-relaxed text-ink-soft">
+      {lang === 'en'
+        ? 'Small technical playgrounds isolated from the main portfolio bundle so zero WebGL or game runtime code ever slows down case study pages.'
+        : 'مساحات تجريبية تقنية صغيرة معزولة عن حزمة الموقع الأساسية، حتى لا يبطئ أي كود WebGL أو ألعاب صفحات دراسات الحالة.'}
+    </p>
+  </div>
+
+  <div class="mt-10 grid gap-5 md:grid-cols-2">
+    {experiments.map((exp) => (
+      <article class="reveal group flex flex-col justify-between rounded-[1.5rem] border border-rule bg-paper p-6 transition-colors duration-300 hover:border-accent/40 sm:p-7">
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-ink-muted">
+            <span class="tabular-nums">{exp.num} · {exp.kind[lang]}</span>
+            <span class:list={['chip', exp.primary && 'chip-accent']}>{exp.badge[lang]}</span>
+          </div>
+          <h2 class="mt-4 text-2xl font-semibold tracking-tight text-ink">{exp.title[lang]}</h2>
+          <p class="mt-3 text-sm leading-relaxed text-ink-soft">{exp.desc[lang]}</p>
+          <div class="mt-4 flex flex-wrap gap-1.5">
+            {exp.tags.map((tag) => (
+              <span class="chip">{tag}</span>
+            ))}
+          </div>
+        </div>
+        <div class="mt-6 border-t border-rule pt-4">
+          <a href={withBase(exp.href)} class:list={[exp.primary ? 'btn-primary' : 'btn-secondary', 'text-xs']}>
+            {exp.cta[lang]} {arrow}
+          </a>
+        </div>
+      </article>
+    ))}
+  </div>
+</section>

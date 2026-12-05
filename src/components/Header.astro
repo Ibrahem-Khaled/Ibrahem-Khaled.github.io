@@ -28,8 +28,8 @@ const navItems = [
     label: lang === 'en' ? 'About' : 'عنّي',
   },
   {
-    href: '/lab/',
-    match: '/lab/',
+    href: `${prefix}/lab/`,
+    match: `${prefix}/lab/`,
     label: lang === 'en' ? 'Lab' : 'المختبر',
   },
 ]
@@ -38,23 +38,30 @@ const targetLang: Locale = lang === 'en' ? 'ar' : 'en'
 const switchUrl = getLocaleSwitchUrl(Astro.url.pathname, targetLang)
 ---
 
-<header class="sticky top-0 z-40 border-b border-rule bg-paper/95 backdrop-blur-xs">
-  <div class="container-swiss flex h-16 items-center justify-between gap-4">
+<header class="sticky top-0 z-40 border-b border-rule/70 bg-paper/80 backdrop-blur-xl">
+  <div class="container-swiss flex h-[4.5rem] items-center justify-between gap-4">
     <!-- Brand -->
     <a
       href={withBase(lang === 'ar' ? '/ar/' : '/')}
-      class="group flex items-baseline gap-2.5 text-ink no-underline"
+      class="group flex shrink-0 items-center gap-3 text-ink no-underline"
     >
-      <span class="font-semibold tracking-tight text-base">
-        {PROFILE.name[lang]}
+      <span aria-hidden="true" class="relative grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-gold via-accent to-accent-dark text-sm font-bold text-night shadow-[0_8px_20px_-8px_rgba(234,88,12,0.9)] transition-transform duration-200 group-hover:-rotate-3">
+        IK
+        <span class="absolute -end-1 -top-1 h-2.5 w-2.5 rounded-full border-2 border-paper bg-gold"></span>
       </span>
-      <span class="hidden font-mono text-[11px] text-ink-muted sm:inline" dir="ltr">
-        / {lang === 'en' ? 'Full-Stack & AI' : 'هندسة برمجيات'}
+      <span class="hidden flex-col leading-none min-[380px]:flex">
+        <span class="text-[15px] font-semibold tracking-tight">{PROFILE.name[lang]}</span>
+        <span class="mt-1 font-mono text-[10px] uppercase tracking-[0.16em] text-ink-muted" dir={lang === 'ar' ? 'rtl' : 'ltr'}>
+          {lang === 'en' ? 'Full-Stack · AI' : 'هندسة برمجيات'}
+        </span>
       </span>
     </a>
 
-    <!-- Desktop Nav -->
-    <nav aria-label={lang === 'en' ? 'Primary navigation' : 'التنقل الرئيسي'} class="hidden items-center gap-7 md:flex">
+    <!-- Desktop nav -->
+    <nav
+      aria-label={lang === 'en' ? 'Primary navigation' : 'التنقل الرئيسي'}
+      class="hidden items-center gap-1 rounded-full border border-rule bg-paper-alt/70 p-1 md:flex"
+    >
       {navItems.map((item) => {
         const active = normalized === item.match || normalized.startsWith(item.match)
         return (
@@ -62,10 +69,10 @@ const switchUrl = getLocaleSwitchUrl(Astro.url.pathname, targetLang)
             href={withBase(item.href)}
             aria-current={active ? 'page' : undefined}
             class:list={[
-              'text-sm transition-colors duration-150',
+              'rounded-full px-4 py-2 text-[13px] leading-none transition-colors duration-150',
               active
-                ? 'font-semibold text-ink underline decoration-accent decoration-2 underline-offset-8'
-                : 'text-ink-muted hover:text-ink',
+                ? 'bg-ink font-semibold text-paper shadow-sm'
+                : 'text-ink-soft hover:bg-paper hover:text-ink',
             ]}
           >
             {item.label}
@@ -75,22 +82,29 @@ const switchUrl = getLocaleSwitchUrl(Astro.url.pathname, targetLang)
     </nav>
 
     <!-- Actions -->
-    <div class="flex items-center gap-3">
+    <div class="flex items-center gap-2">
       <a
         href={switchUrl}
         hreflang={targetLang}
-        class="border border-rule px-2.5 py-1 font-mono text-xs text-ink-soft transition-colors hover:border-ink hover:text-ink"
+        class="inline-flex h-9 items-center gap-1.5 rounded-full border border-rule bg-paper px-3 font-mono text-[11px] font-medium text-ink-soft transition-colors hover:border-accent hover:text-accent-dark"
         aria-label={targetLang === 'ar' ? 'Switch to Arabic' : 'Switch to English'}
       >
-        {targetLang === 'ar' ? 'عربي' : 'EN'}
+        <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z" />
+        </svg>
+        <span>{targetLang === 'ar' ? 'عربي' : 'EN'}</span>
       </a>
 
       <a
         href={withBase(PROFILE.cvPath)}
         download="Ibrahim_Khaled_CV.pdf"
-        class="hidden border border-ink bg-ink px-3 py-1.5 font-mono text-xs font-medium text-paper transition-colors hover:border-accent hover:bg-accent sm:inline-flex"
+        class="btn-primary hidden px-4 py-2 text-xs sm:inline-flex"
       >
-        {lang === 'en' ? 'CV (PDF)' : 'السيرة الذاتية'}
+        {lang === 'en' ? 'CV' : 'السيرة'}
+        <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M12 4v11m0 0 4-4m-4 4-4-4M5 20h14" />
+        </svg>
       </a>
 
       <!-- Mobile menu button -->
@@ -100,7 +114,7 @@ const switchUrl = getLocaleSwitchUrl(Astro.url.pathname, targetLang)
         aria-expanded="false"
         aria-controls="mobile-nav-panel"
         aria-label={lang === 'en' ? 'Toggle menu' : 'فتح القائمة'}
-        class="inline-flex h-9 w-9 items-center justify-center border border-rule text-ink md:hidden"
+        class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-rule bg-paper text-ink transition-colors hover:border-ink md:hidden"
       >
         <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
           <path d="M4 7h16M4 12h16M4 17h16" />
@@ -109,13 +123,13 @@ const switchUrl = getLocaleSwitchUrl(Astro.url.pathname, targetLang)
     </div>
   </div>
 
-  <!-- Mobile Nav Panel -->
+  <!-- Mobile nav panel -->
   <nav
     id="mobile-nav-panel"
     aria-label={lang === 'en' ? 'Mobile navigation' : 'قائمة الجوال'}
     class="hidden border-t border-rule bg-paper md:hidden"
   >
-    <div class="container-swiss flex flex-col py-3">
+    <div class="container-swiss flex flex-col py-4">
       {navItems.map((item) => {
         const active = normalized === item.match || normalized.startsWith(item.match)
         return (
@@ -123,18 +137,21 @@ const switchUrl = getLocaleSwitchUrl(Astro.url.pathname, targetLang)
             href={withBase(item.href)}
             aria-current={active ? 'page' : undefined}
             class:list={[
-              'border-b border-rule py-3 text-sm',
-              active ? 'font-semibold text-accent' : 'text-ink-soft',
+              'flex items-center justify-between border-b border-rule py-3.5 text-sm',
+              active ? 'font-semibold text-accent-dark' : 'text-ink-soft',
             ]}
           >
             {item.label}
+            <span aria-hidden="true" class="font-mono text-xs text-ink-muted">
+              {active ? '●' : '↗'}
+            </span>
           </a>
         )
       })}
       <a
         href={withBase(PROFILE.cvPath)}
         download="Ibrahim_Khaled_CV.pdf"
-        class="mt-3 btn-primary text-center"
+        class="btn-primary mt-4 text-center"
       >
         {lang === 'en' ? 'Download CV (PDF)' : 'تحميل السيرة الذاتية (PDF)'}
       </a>

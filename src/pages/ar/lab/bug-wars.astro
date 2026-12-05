@@ -1,0 +1,15 @@
+---
+import Base from '../../../layouts/Base.astro'
+import BugWarsIsland from '../../../islands/BugWarsIsland'
+import { PROFILE } from '../../../data/profile'
+import { withBase } from '../../../utils/paths'
+---
+
+<Base
+  lang="ar"
+  hideChrome={true}
+  title={`BUG WARS — لعبة 3D · المختبر · ${PROFILE.name.ar}`}
+  description="لعبة تصويب ثلاثية الأبعاد تفاعلية مبنية بـ Three.js وReact Three Fiber وتوليد صوتي عبر Web Audio."
+>
+  <BugWarsIsland client:only="react" lang="ar" backHref={withBase('/ar/lab/')} />
+</Base>

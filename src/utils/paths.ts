@@ -18,10 +18,11 @@ export function withBase(path: string): string {
 }
 
 /**
- * Routes that have a 1:1 Arabic mirror under /ar/...
- * English-only case studies fall back to /ar/work/ when switching to Arabic.
+ * Case studies that have a 1:1 Arabic mirror under /ar/work/...
+ * English-only studies fall back to /ar/work/ when switching to Arabic.
+ * Keep this in sync with src/content/work/ar/*.mdx.
  */
-const ARABIC_CASE_STUDY_SLUGS = new Set(['hawyati', 'magic-linker'])
+export const ARABIC_CASE_STUDY_SLUGS = new Set(['hawyati', 'magic-linker'])
 
 export function stripBase(pathname: string): string {
   const rawBase = import.meta.env.BASE_URL || '/'
@@ -46,7 +47,6 @@ export function getLocaleSwitchUrl(currentPathname: string, target: Locale): str
   // Switching to Arabic
   if (normalized.startsWith('/ar/')) return withBase(normalized)
   if (normalized === '/' || normalized.startsWith('/404')) return withBase('/ar/')
-  if (normalized.startsWith('/lab/')) return withBase('/ar/')
 
   const workMatch = normalized.match(/^\/work\/([^/]+)\/$/)
   if (workMatch) {

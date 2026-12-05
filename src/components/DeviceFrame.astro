@@ -22,18 +22,21 @@ const {
 } = Astro.props
 ---
 
-<figure class="border border-rule bg-paper-alt">
+<figure class="overflow-hidden rounded-2xl border border-rule bg-paper shadow-[0_20px_44px_-32px_rgba(26,20,13,0.45)]">
   {urlLabel && (
-    <div class="flex items-center justify-between border-b border-rule px-3.5 py-2 font-mono text-[11px] text-ink-muted" dir="ltr">
+    <div class="flex items-center gap-3 border-b border-rule bg-paper-alt/80 px-4 py-2.5" dir="ltr">
       <div class="flex items-center gap-1.5" aria-hidden="true">
-        <span class="h-2 w-2 rounded-full border border-ink/30"></span>
-        <span class="h-2 w-2 rounded-full border border-ink/30"></span>
-        <span class="h-2 w-2 rounded-full border border-ink/30"></span>
+        <span class="h-2.5 w-2.5 rounded-full bg-accent"></span>
+        <span class="h-2.5 w-2.5 rounded-full bg-gold"></span>
+        <span class="h-2.5 w-2.5 rounded-full bg-rule"></span>
       </div>
-      <span class="truncate">{urlLabel}</span>
+      <span class="mx-auto max-w-[70%] truncate rounded-full border border-rule bg-paper px-3 py-0.5 font-mono text-[10px] text-ink-muted">
+        {urlLabel}
+      </span>
+      <span class="h-2 w-6 rounded-full bg-rule/70" aria-hidden="true"></span>
     </div>
   )}
-  <div class="overflow-hidden bg-paper">
+  <div class="overflow-hidden bg-paper-alt/40 p-2 sm:p-3">
     <img
       src={withBase(src)}
       alt={alt}
@@ -41,11 +44,11 @@ const {
       height={height}
       loading={loading}
       decoding="async"
-      class="block h-auto w-full object-cover"
+      class="block h-auto w-full rounded-lg border border-rule/70 object-cover"
     />
   </div>
   {figureLabel && (
-    <figcaption class="border-t border-rule px-3.5 py-2 font-mono text-[11px] text-ink-muted" dir="ltr">
+    <figcaption class="border-t border-rule px-4 py-2.5 font-mono text-[10px] uppercase tracking-[0.14em] text-ink-muted">
       {figureLabel}
     </figcaption>
   )}

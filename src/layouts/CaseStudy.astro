@@ -46,6 +46,7 @@ const {
 } = Astro.props
 
 const prefix = lang === 'ar' ? '/ar' : ''
+const arrow = lang === 'en' ? '→' : '←'
 ---
 
 <Base
@@ -55,12 +56,12 @@ const prefix = lang === 'ar' ? '/ar' : ''
   type="article"
   ogImage={coverImage?.src || '/og-cover.png'}
 >
-  <article class="container-swiss pt-10 pb-8 md:pt-16">
-    <!-- Back link -->
-    <div class="mb-8 flex items-center justify-between gap-4 border-b border-rule pb-4">
+  <article class="container-swiss pt-10 pb-8 md:pt-14">
+    <!-- Back link + status -->
+    <div class="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-rule pb-5">
       <a
         href={withBase(`${prefix}/work/`)}
-        class="font-mono text-xs text-ink-muted transition-colors hover:text-accent"
+        class="inline-flex items-center gap-2 rounded-full border border-rule bg-paper px-3.5 py-1.5 font-mono text-[11px] text-ink-muted transition-colors hover:border-accent hover:text-accent-dark"
       >
         {lang === 'en' ? '← Back to Work' : 'العودة إلى الأعمال →'}
       </a>
@@ -80,47 +81,48 @@ const prefix = lang === 'ar' ? '/ar' : ''
     </div>
 
     <!-- Header -->
-    <header class="grid gap-8 lg:grid-cols-12">
+    <header class="grid gap-8 lg:grid-cols-12 lg:items-start">
       <div class="lg:col-span-8">
-        <h1 class="text-3xl font-semibold tracking-tight text-ink sm:text-5xl sm:leading-[1.1]">
+        <p class="meta-label">{year} · {domain}</p>
+        <h1 class="mt-3 text-3xl font-semibold leading-[1.12] tracking-tight text-ink sm:text-5xl sm:leading-[1.08]">
           {title}
         </h1>
-        <p class="mt-5 max-w-2xl text-lg leading-relaxed text-ink-soft">
+        <p class="mt-5 max-w-2xl text-base leading-relaxed text-ink-soft sm:text-lg">
           {summary}
         </p>
 
         {(liveUrl || playStoreUrl || repoUrl) && (
-          <div class="mt-6 flex flex-wrap items-center gap-3">
+          <div class="mt-7 flex flex-wrap items-center gap-3">
             {liveUrl && (
               <a href={liveUrl} target="_blank" rel="noopener noreferrer" class="btn-primary">
-                {lang === 'en' ? 'Visit Live Product ↗' : 'زيارة المنصة الحية ↗'}
+                {lang === 'en' ? 'Visit Live Product' : 'زيارة المنصة الحية'} ↗
               </a>
             )}
             {playStoreUrl && (
               <a href={playStoreUrl} target="_blank" rel="noopener noreferrer" class="btn-secondary">
-                {lang === 'en' ? 'Google Play Listing ↗' : 'التطبيق على Google Play ↗'}
+                {lang === 'en' ? 'Google Play Listing' : 'التطبيق على Google Play'} ↗
               </a>
             )}
             {repoUrl && (
               <a href={repoUrl} target="_blank" rel="noopener noreferrer" class="btn-secondary">
-                {lang === 'en' ? 'Source Code ↗' : 'الكود على GitHub ↗'}
+                {lang === 'en' ? 'Source Code' : 'الكود على GitHub'} ↗
               </a>
             )}
           </div>
         )}
       </div>
 
-      <!-- Headline metric box -->
+      <!-- Headline metric -->
       <div class="lg:col-span-4">
-        <div class="h-full border border-ink bg-paper-alt p-6 flex flex-col justify-between">
-          <span class="meta-label">{lang === 'en' ? 'Key Proof / Scale' : 'المؤشر الرئيسي'}</span>
-          <div class="my-4">
-            <p class="tabular-nums text-3xl font-semibold tracking-tight text-accent sm:text-4xl">
+        <div class="surface-dark grain flex h-full flex-col justify-between overflow-hidden rounded-[1.5rem] p-6">
+          <span class="meta-label text-gold">{lang === 'en' ? 'Key Proof / Scale' : 'المؤشر الرئيسي'}</span>
+          <div class="my-5">
+            <p class="tabular-nums text-3xl font-semibold tracking-tight text-gradient sm:text-4xl">
               {headlineMetric.value}
             </p>
-            <p class="mt-1.5 text-sm text-ink-soft">{headlineMetric.label}</p>
+            <p class="mt-2 text-sm leading-relaxed text-paper/60">{headlineMetric.label}</p>
           </div>
-          <div class="border-t border-rule pt-3 font-mono text-xs text-ink-muted">
+          <div class="border-t border-paper/10 pt-3 font-mono text-[11px] text-paper/60">
             {year} · {role}
           </div>
         </div>
@@ -128,7 +130,7 @@ const prefix = lang === 'ar' ? '/ar' : ''
     </header>
 
     <!-- Primary visual -->
-    <div class="mt-12">
+    <div class="reveal mt-12">
       {coverImage ? (
         <DeviceFrame
           src={coverImage.src}
@@ -136,7 +138,7 @@ const prefix = lang === 'ar' ? '/ar' : ''
           width={coverImage.width}
           height={coverImage.height}
           urlLabel={coverImage.urlLabel}
-          figureLabel={`FIG 01 — ${title.toUpperCase()}`}
+          figureLabel={lang === 'en' ? `FIG 01 — ${title.toUpperCase()}` : `شكل 01 — ${title}`}
           loading="eager"
         />
       ) : diagramVariant ? (
@@ -154,28 +156,28 @@ const prefix = lang === 'ar' ? '/ar' : ''
     <!-- Body + Sidebar -->
     <div class="mt-14 grid gap-12 lg:grid-cols-12">
       <!-- Metadata sidebar -->
-      <aside class="lg:col-span-4 lg:order-2">
-        <div class="space-y-6 border-t border-ink pt-6 lg:sticky lg:top-24">
-          <div>
+      <aside class="lg:order-2 lg:col-span-4">
+        <div class="space-y-5 lg:sticky lg:top-24">
+          <div class="rounded-[1.5rem] border border-rule bg-paper p-5">
             <p class="meta-label">{lang === 'en' ? 'Ownership' : 'الدور والمسؤولية'}</p>
-            <p class="mt-1 text-sm font-medium text-ink">{role}</p>
+            <p class="mt-1.5 text-sm font-medium leading-relaxed text-ink">{role}</p>
           </div>
-          <div class="border-t border-rule pt-4">
+          <div class="rounded-[1.5rem] border border-rule bg-paper p-5">
             <p class="meta-label">{lang === 'en' ? 'Timeline' : 'الفترة الزمنية'}</p>
-            <p class="mt-1 font-mono text-sm text-ink">{year}</p>
+            <p class="mt-1.5 font-mono text-sm text-ink">{year}</p>
           </div>
-          <div class="border-t border-rule pt-4">
+          <div class="rounded-[1.5rem] border border-rule bg-paper p-5">
             <p class="meta-label">{lang === 'en' ? 'Stack' : 'التقنيات المستخدمة'}</p>
-            <div class="mt-2 flex flex-wrap gap-1.5">
+            <div class="mt-2.5 flex flex-wrap gap-1.5">
               {stack.map((tech) => (
                 <span class="chip">{tech}</span>
               ))}
             </div>
           </div>
           {team && team.length > 0 && (
-            <div class="border-t border-rule pt-4">
+            <div class="rounded-[1.5rem] border border-rule bg-paper p-5">
               <p class="meta-label">{lang === 'en' ? 'Collaborators' : 'فريق التنفيذ'}</p>
-              <ul class="mt-2 space-y-1.5 text-sm">
+              <ul class="mt-2 space-y-2 text-sm">
                 {team.map((m) => (
                   <li>
                     <span class="font-medium text-ink">{m.name}</span>
@@ -185,38 +187,38 @@ const prefix = lang === 'ar' ? '/ar' : ''
               </ul>
             </div>
           )}
-          <div class="border-t border-rule pt-5">
-            <p class="text-sm text-ink-soft">
+          <div class="rounded-[1.5rem] border border-accent/30 bg-accent-tint/60 p-5">
+            <p class="text-sm leading-relaxed text-ink-soft">
               {lang === 'en'
                 ? 'Building something similar or hiring a senior full-stack architect?'
                 : 'تبني نظاماً مشابهاً أو تبحث عن مهندس أول يقود البناء؟'}
             </p>
-            <a href={withBase(`${prefix}/hire/`)} class="btn-quiet mt-2">
-              {lang === 'en' ? 'Discuss a project or role →' : 'ناقش مشروعك أو الدور المتاح ←'}
+            <a href={withBase(`${prefix}/hire/`)} class="btn-quiet mt-3">
+              {lang === 'en' ? 'Discuss a project or role' : 'ناقش مشروعك أو الدور المتاح'} {arrow}
             </a>
           </div>
         </div>
       </aside>
 
       <!-- Editorial MDX prose -->
-      <div class="prose-editorial min-w-0 max-w-[74ch] lg:col-span-8 lg:order-1">
+      <div class="prose-editorial min-w-0 max-w-[74ch] lg:order-1 lg:col-span-8">
         <slot />
       </div>
     </div>
 
-    <!-- Footer navigation to next case study -->
+    <!-- Next case study -->
     {nextStudy && (
-      <div class="mt-20 border-t border-ink pt-8">
+      <div class="mt-20 border-t border-rule pt-8">
         <p class="meta-label">{lang === 'en' ? 'Next Case Study' : 'دراسة الحالة التالية'}</p>
         <a
           href={withBase(`${prefix}/work/${nextStudy.slug}/`)}
-          class="group mt-2 flex items-baseline justify-between gap-4 no-underline"
+          class="group mt-3 flex flex-wrap items-baseline justify-between gap-4 rounded-[1.5rem] border border-rule bg-paper p-6 no-underline transition-colors hover:border-accent/40 sm:p-8"
         >
           <span class="text-2xl font-semibold tracking-tight text-ink transition-colors group-hover:text-accent sm:text-3xl">
             {nextStudy.title}
           </span>
-          <span class="font-mono text-sm text-ink-muted group-hover:text-accent">
-            {nextStudy.domain} {lang === 'en' ? '→' : '←'}
+          <span class="font-mono text-sm text-ink-muted transition-colors group-hover:text-accent">
+            {nextStudy.domain} {arrow}
           </span>
         </a>
       </div>

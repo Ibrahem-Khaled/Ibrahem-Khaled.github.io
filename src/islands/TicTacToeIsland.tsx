@@ -2,6 +2,35 @@ import { useCallback, useEffect, useState } from 'react'
 
 type Cell = 'X' | 'O' | null
 
+interface Props {
+  lang?: 'en' | 'ar'
+}
+
+const STRINGS = {
+  en: {
+    status: 'Status',
+    youWin: 'You win',
+    aiWins: 'AI wins',
+    draw: 'Draw',
+    thinking: 'AI thinking...',
+    turn: 'Your turn (X)',
+    reset: 'Reset Board',
+    board: 'Tic-Tac-Toe board',
+    cell: (i: number, cell: Cell) => `Cell ${i + 1}: ${cell ?? 'empty'}`,
+  },
+  ar: {
+    status: 'الحالة',
+    youWin: 'فزت',
+    aiWins: 'فاز الذكاء الاصطناعي',
+    draw: 'تعادل',
+    thinking: 'الذكاء الاصطناعي يفكر...',
+    turn: 'دورك (X)',
+    reset: 'إعادة اللعب',
+    board: 'لوحة إكس أو',
+    cell: (i: number, cell: Cell) => `الخانة ${i + 1}: ${cell ?? 'فارغة'}`,
+  },
+} as const
+
 const LINES = [
   [0, 1, 2], [3, 4, 5], [6, 7, 8],
   [0, 3, 6], [1, 4, 7], [2, 5, 8],
@@ -44,10 +73,11 @@ function aiMove(board: Cell[]): number | undefined {
   return empty[Math.floor(Math.random() * empty.length)]
 }
 
-export default function TicTacToeIsland() {
+export default function TicTacToeIsland({ lang = 'en' }: Props) {
   const [board, setBoard] = useState<Cell[]>(Array(9).fill(null))
   const [busy, setBusy] = useState(false)
 
+  const t = STRINGS[lang]
   const winner = getWinner(board)
   const line = winningLine(board)
   const isFull = board.every((c) => c !== null)
@@ -87,25 +117,25 @@ export default function TicTacToeIsland() {
 
   const status =
     winner === 'X'
-      ? 'You win'
+      ? t.youWin
       : winner === 'O'
-        ? 'AI wins'
+        ? t.aiWins
         : finished
-          ? 'Draw'
+          ? t.draw
           : busy
-            ? 'AI thinking...'
-            : 'Your turn (X)'
+            ? t.thinking
+            : t.turn
 
   return (
-    <div className="mx-auto max-w-sm border border-ink bg-paper-alt p-6">
+    <div className="mx-auto max-w-sm rounded-2xl border border-ink bg-paper-alt p-6" dir={lang === 'ar' ? 'rtl' : 'ltr'}>
       <div className="mb-4 flex items-center justify-between border-b border-rule pb-3 font-mono text-xs">
-        <span className="uppercase tracking-wider text-ink-muted">Status</span>
+        <span className="uppercase tracking-wider text-ink-muted">{t.status}</span>
         <span className="font-semibold text-accent" aria-live="polite">{status}</span>
       </div>
 
       <div
         role="grid"
-        aria-label="Tic-Tac-Toe board"
+        aria-label={t.board}
         className="grid grid-cols-3 gap-2"
       >
         {board.map((cell, i) => {
@@ -117,12 +147,12 @@ export default function TicTacToeIsland() {
               role="gridcell"
               onClick={() => play(i)}
               disabled={cell !== null || finished}
-              aria-label={`Cell ${i + 1}: ${cell ?? 'empty'}`}
-              className="flex aspect-square items-center justify-center border font-mono text-3xl font-semibold transition-colors"
+              aria-label={t.cell(i, cell)}
+              className="flex aspect-square items-center justify-center rounded-xl border font-mono text-3xl font-semibold transition-colors"
               style={{
-                borderColor: highlight ? '#C8430A' : '#DAD5C9',
-                backgroundColor: highlight ? '#F9EAE3' : '#F6F4EF',
-                color: cell === 'X' ? '#121211' : '#C8430A',
+                borderColor: highlight ? 'var(--color-accent)' : 'var(--color-rule)',
+                backgroundColor: highlight ? 'var(--color-accent-tint)' : 'var(--color-paper)',
+                color: cell === 'X' ? 'var(--color-ink)' : 'var(--color-accent)',
               }}
             >
               {cell}
@@ -134,9 +164,9 @@ export default function TicTacToeIsland() {
       <button
         type="button"
         onClick={reset}
-        className="btn-primary mt-5 w-full font-mono text-xs uppercase tracking-wider"
+        className="btn-primary mt-5 w-full py-2.5 font-mono text-xs uppercase tracking-wider"
       >
-        Reset Board
+        {t.reset}
       </button>
     </div>
   )
