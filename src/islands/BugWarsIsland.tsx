@@ -38,7 +38,7 @@ export default function BugWarsIsland({ lang = 'en', backHref }: Props) {
       <Suspense fallback={null}>
         <GameCanvas />
       </Suspense>
-      <Hud />
+      <Hud lang={lang} />
       {phase === 'menu' && <MenuScreen lang={lang} backHref={backHref} />}
       {phase === 'paused' && <PauseScreen lang={lang} backHref={backHref} />}
       {phase === 'over' && <GameOverScreen lang={lang} backHref={backHref} />}

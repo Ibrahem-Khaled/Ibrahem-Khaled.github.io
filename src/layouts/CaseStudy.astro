@@ -84,7 +84,7 @@ const arrow = lang === 'en' ? '→' : '←'
     <header class="grid gap-8 lg:grid-cols-12 lg:items-start">
       <div class="lg:col-span-8">
         <p class="meta-label">{year} · {domain}</p>
-        <h1 class="mt-3 text-3xl font-semibold leading-[1.12] tracking-tight text-ink sm:text-5xl sm:leading-[1.08]">
+        <h1 class="section-title mt-3 max-w-3xl">
           {title}
         </h1>
         <p class="mt-5 max-w-2xl text-base leading-relaxed text-ink-soft sm:text-lg">
@@ -114,15 +114,16 @@ const arrow = lang === 'en' ? '→' : '←'
 
       <!-- Headline metric -->
       <div class="lg:col-span-4">
-        <div class="surface-dark grain flex h-full flex-col justify-between overflow-hidden rounded-[1.5rem] p-6">
-          <span class="meta-label text-gold">{lang === 'en' ? 'Key Proof / Scale' : 'المؤشر الرئيسي'}</span>
+        <div class="relative flex h-full flex-col justify-between overflow-hidden rounded-[28px] bg-gold p-6 text-ink">
+          <span class="pointer-events-none absolute -end-8 -top-8 h-24 w-24 rounded-full border border-dashed border-ink/25" aria-hidden="true"></span>
+          <span class="meta-label text-ink">{lang === 'en' ? 'Key Proof / Scale' : 'المؤشر الرئيسي'}</span>
           <div class="my-5">
-            <p class="tabular-nums text-3xl font-semibold tracking-tight text-gradient sm:text-4xl">
+            <p class="tabular-nums text-3xl font-bold tracking-tight text-ink sm:text-4xl">
               {headlineMetric.value}
             </p>
-            <p class="mt-2 text-sm leading-relaxed text-paper/60">{headlineMetric.label}</p>
+            <p class="mt-2 text-sm leading-relaxed text-ink/75">{headlineMetric.label}</p>
           </div>
-          <div class="border-t border-paper/10 pt-3 font-mono text-[11px] text-paper/60">
+          <div class="border-t border-ink/15 pt-3 font-mono text-[11px] text-ink/70">
             {year} · {role}
           </div>
         </div>
@@ -144,6 +145,7 @@ const arrow = lang === 'en' ? '→' : '←'
       ) : diagramVariant ? (
         <ArchDiagram
           variant={diagramVariant}
+          lang={lang}
           caption={
             lang === 'en'
               ? `System architecture overview — ${title} (client identifiers removed for NDA compliance).`
@@ -158,15 +160,15 @@ const arrow = lang === 'en' ? '→' : '←'
       <!-- Metadata sidebar -->
       <aside class="lg:order-2 lg:col-span-4">
         <div class="space-y-5 lg:sticky lg:top-24">
-          <div class="rounded-[1.5rem] border border-rule bg-paper p-5">
+          <div class="rounded-[24px] border border-rule bg-white p-5">
             <p class="meta-label">{lang === 'en' ? 'Ownership' : 'الدور والمسؤولية'}</p>
             <p class="mt-1.5 text-sm font-medium leading-relaxed text-ink">{role}</p>
           </div>
-          <div class="rounded-[1.5rem] border border-rule bg-paper p-5">
+          <div class="rounded-[24px] border border-rule bg-white p-5">
             <p class="meta-label">{lang === 'en' ? 'Timeline' : 'الفترة الزمنية'}</p>
             <p class="mt-1.5 font-mono text-sm text-ink">{year}</p>
           </div>
-          <div class="rounded-[1.5rem] border border-rule bg-paper p-5">
+          <div class="rounded-[24px] border border-rule bg-white p-5">
             <p class="meta-label">{lang === 'en' ? 'Stack' : 'التقنيات المستخدمة'}</p>
             <div class="mt-2.5 flex flex-wrap gap-1.5">
               {stack.map((tech) => (
@@ -175,7 +177,7 @@ const arrow = lang === 'en' ? '→' : '←'
             </div>
           </div>
           {team && team.length > 0 && (
-            <div class="rounded-[1.5rem] border border-rule bg-paper p-5">
+            <div class="rounded-[24px] border border-rule bg-white p-5">
               <p class="meta-label">{lang === 'en' ? 'Collaborators' : 'فريق التنفيذ'}</p>
               <ul class="mt-2 space-y-2 text-sm">
                 {team.map((m) => (
@@ -187,7 +189,7 @@ const arrow = lang === 'en' ? '→' : '←'
               </ul>
             </div>
           )}
-          <div class="rounded-[1.5rem] border border-accent/30 bg-accent-tint/60 p-5">
+          <div class="rounded-[24px] border border-accent/30 bg-gold-soft/70 p-5">
             <p class="text-sm leading-relaxed text-ink-soft">
               {lang === 'en'
                 ? 'Building something similar or hiring a senior full-stack architect?'
@@ -212,7 +214,7 @@ const arrow = lang === 'en' ? '→' : '←'
         <p class="meta-label">{lang === 'en' ? 'Next Case Study' : 'دراسة الحالة التالية'}</p>
         <a
           href={withBase(`${prefix}/work/${nextStudy.slug}/`)}
-          class="group mt-3 flex flex-wrap items-baseline justify-between gap-4 rounded-[1.5rem] border border-rule bg-paper p-6 no-underline transition-colors hover:border-accent/40 sm:p-8"
+          class="group mt-3 flex flex-wrap items-baseline justify-between gap-4 rounded-[26px] border border-rule bg-white p-6 no-underline transition-colors hover:border-accent/40 sm:p-8"
         >
           <span class="text-2xl font-semibold tracking-tight text-ink transition-colors group-hover:text-accent sm:text-3xl">
             {nextStudy.title}

@@ -2,16 +2,18 @@
 interface Props {
   variant: 'hawyati' | 'magic-linker' | 'abdulaziz-learn' | 'multi-tenant-saas'
   caption?: string
+  lang?: 'en' | 'ar'
 }
 
-const { variant, caption } = Astro.props
+const { variant, caption, lang = 'en' } = Astro.props
+const isArabic = lang === 'ar'
 ---
 
 <figure class="my-8 max-w-full overflow-hidden rounded-2xl border border-rule bg-paper p-4 shadow-[0_20px_44px_-34px_rgba(26,20,13,0.45)] sm:p-6" dir="ltr">
   <div class="mb-4 flex items-center justify-between gap-3 border-b border-rule pb-3 font-mono text-[11px] uppercase tracking-wider text-ink-muted">
     <span class="inline-flex items-center gap-2">
       <span class="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true"></span>
-      Architecture Diagram
+      {isArabic ? 'مخطط معماري' : 'Architecture Diagram'}
     </span>
     <span class="rounded-full border border-rule bg-paper-alt px-2.5 py-0.5 text-[10px] normal-case tracking-normal text-ink-soft">{variant}</span>
   </div>

@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro'
+import { PROFILE } from '../../data/profile'
+import { withBase } from '../../utils/paths'
+---
+
+<Base
+  lang="ar"
+  noindex
+  title={`الصفحة غير موجودة — ${PROFILE.name.ar}`}
+  description="الصفحة المطلوبة غير موجودة. استخدم الروابط للعودة إلى الموقع."
+>
+  <section class="container-swiss py-20 md:py-28">
+    <p class="section-label"><span class="num">404</span>خطأ<em class="label-en">صفحة مفقودة</em></p>
+    <p class="notfound-num mt-6" aria-hidden="true">404</p>
+    <h1 class="mt-4 text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+      الصفحة غير موجودة <span class="mark">بس الكود شغال.</span>
+    </h1>
+    <p class="mt-4 max-w-md text-sm leading-relaxed text-ink-soft">
+      يمكن الرابط اتغيّر بعد إعادة بناء الموقع في 2026. استخدم الروابط تحت للمتابعة.
+    </p>
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a href={withBase('/ar/')} class="btn-primary">الرئيسية <span aria-hidden="true">←</span></a>
+      <a href={withBase('/ar/work/')} class="btn-secondary">شوف الأعمال</a>
+      <a href={withBase('/ar/lab/')} class="btn-secondary">افتح المختبر</a>
+    </div>
+  </section>
+</Base>

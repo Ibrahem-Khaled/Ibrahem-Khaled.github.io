@@ -16,21 +16,25 @@ const navItems = [
     href: `${prefix}/work/`,
     match: `${prefix}/work/`,
     label: lang === 'en' ? 'Work' : 'الأعمال',
+    labelEn: 'work',
   },
   {
     href: `${prefix}/hire/`,
     match: `${prefix}/hire/`,
     label: lang === 'en' ? 'Hire' : 'تعاقد معي',
+    labelEn: 'hire',
   },
   {
     href: `${prefix}/about/`,
     match: `${prefix}/about/`,
     label: lang === 'en' ? 'About' : 'عنّي',
+    labelEn: 'about',
   },
   {
     href: `${prefix}/lab/`,
     match: `${prefix}/lab/`,
     label: lang === 'en' ? 'Lab' : 'المختبر',
+    labelEn: 'lab',
   },
 ]
 
@@ -38,29 +42,26 @@ const targetLang: Locale = lang === 'en' ? 'ar' : 'en'
 const switchUrl = getLocaleSwitchUrl(Astro.url.pathname, targetLang)
 ---
 
-<header class="sticky top-0 z-40 border-b border-rule/70 bg-paper/80 backdrop-blur-xl">
-  <div class="container-swiss flex h-[4.5rem] items-center justify-between gap-4">
+<header id="site-head" class="site-head sticky top-0 z-40">
+  <div class="container-swiss flex h-[4.75rem] items-center gap-4">
     <!-- Brand -->
     <a
       href={withBase(lang === 'ar' ? '/ar/' : '/')}
-      class="group flex shrink-0 items-center gap-3 text-ink no-underline"
+      class="group flex shrink-0 items-center gap-3 no-underline text-ink"
     >
-      <span aria-hidden="true" class="relative grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-gold via-accent to-accent-dark text-sm font-bold text-night shadow-[0_8px_20px_-8px_rgba(234,88,12,0.9)] transition-transform duration-200 group-hover:-rotate-3">
-        IK
-        <span class="absolute -end-1 -top-1 h-2.5 w-2.5 rounded-full border-2 border-paper bg-gold"></span>
-      </span>
+      <span class="brand-mark" aria-hidden="true">{lang === 'ar' ? 'إ' : 'IK'}</span>
       <span class="hidden flex-col leading-none min-[380px]:flex">
-        <span class="text-[15px] font-semibold tracking-tight">{PROFILE.name[lang]}</span>
-        <span class="mt-1 font-mono text-[10px] uppercase tracking-[0.16em] text-ink-muted" dir={lang === 'ar' ? 'rtl' : 'ltr'}>
-          {lang === 'en' ? 'Full-Stack · AI' : 'هندسة برمجيات'}
-        </span>
+        <span class="font-display text-[17px] font-bold leading-tight">{PROFILE.name[lang]}</span>
+        <em class="mt-1 font-mono text-[8.5px] not-italic uppercase tracking-[0.18em] text-ink-muted">
+          {lang === 'en' ? 'Full-Stack · AI' : 'هندسة برمجيات · ذكاء اصطناعي'}
+        </em>
       </span>
     </a>
 
     <!-- Desktop nav -->
     <nav
       aria-label={lang === 'en' ? 'Primary navigation' : 'التنقل الرئيسي'}
-      class="hidden items-center gap-1 rounded-full border border-rule bg-paper-alt/70 p-1 md:flex"
+      class="ms-auto hidden items-center gap-7 md:flex lg:gap-9"
     >
       {navItems.map((item) => {
         const active = normalized === item.match || normalized.startsWith(item.match)
@@ -68,12 +69,7 @@ const switchUrl = getLocaleSwitchUrl(Astro.url.pathname, targetLang)
           <a
             href={withBase(item.href)}
             aria-current={active ? 'page' : undefined}
-            class:list={[
-              'rounded-full px-4 py-2 text-[13px] leading-none transition-colors duration-150',
-              active
-                ? 'bg-ink font-semibold text-paper shadow-sm'
-                : 'text-ink-soft hover:bg-paper hover:text-ink',
-            ]}
+            class:list={['nav-link relative py-1.5 text-sm font-medium text-ink', active && 'is-active']}
           >
             {item.label}
           </a>
@@ -82,11 +78,19 @@ const switchUrl = getLocaleSwitchUrl(Astro.url.pathname, targetLang)
     </nav>
 
     <!-- Actions -->
-    <div class="flex items-center gap-2">
+    <div class="ms-auto flex items-center gap-2 md:ms-0">
+      <a
+        href={withBase(`${prefix}/hire/`)}
+        class="nav-status hidden items-center gap-2 rounded-full border border-rule bg-white/60 px-4 py-2 text-xs font-medium text-ink transition-colors hover:border-accent lg:inline-flex"
+      >
+        <span class="live-dot" aria-hidden="true"></span>
+        {lang === 'en' ? 'Open for work' : 'متاح للشغل'}
+      </a>
+
       <a
         href={switchUrl}
         hreflang={targetLang}
-        class="inline-flex h-9 items-center gap-1.5 rounded-full border border-rule bg-paper px-3 font-mono text-[11px] font-medium text-ink-soft transition-colors hover:border-accent hover:text-accent-dark"
+        class="inline-flex h-9 items-center gap-1.5 rounded-full border border-rule bg-white px-3 font-mono text-[11px] font-medium text-ink-soft transition-colors hover:border-accent hover:text-accent-dark"
         aria-label={targetLang === 'ar' ? 'Switch to Arabic' : 'Switch to English'}
       >
         <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
@@ -99,7 +103,7 @@ const switchUrl = getLocaleSwitchUrl(Astro.url.pathname, targetLang)
       <a
         href={withBase(PROFILE.cvPath)}
         download="Ibrahim_Khaled_CV.pdf"
-        class="btn-primary hidden px-4 py-2 text-xs sm:inline-flex"
+        class="btn-primary hidden px-4 py-2.5 text-xs sm:inline-flex"
       >
         {lang === 'en' ? 'CV' : 'السيرة'}
         <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -114,7 +118,7 @@ const switchUrl = getLocaleSwitchUrl(Astro.url.pathname, targetLang)
         aria-expanded="false"
         aria-controls="mobile-nav-panel"
         aria-label={lang === 'en' ? 'Toggle menu' : 'فتح القائمة'}
-        class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-rule bg-paper text-ink transition-colors hover:border-ink md:hidden"
+        class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-rule bg-white text-ink transition-colors hover:border-ink md:hidden"
       >
         <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
           <path d="M4 7h16M4 12h16M4 17h16" />
@@ -127,21 +131,25 @@ const switchUrl = getLocaleSwitchUrl(Astro.url.pathname, targetLang)
   <nav
     id="mobile-nav-panel"
     aria-label={lang === 'en' ? 'Mobile navigation' : 'قائمة الجوال'}
-    class="hidden border-t border-rule bg-paper md:hidden"
+    class="absolute inset-x-0 top-full hidden px-5 md:hidden"
   >
-    <div class="container-swiss flex flex-col py-4">
-      {navItems.map((item) => {
+    <div class="paper-card mx-auto max-w-xl overflow-hidden p-3">
+      {navItems.map((item, i) => {
         const active = normalized === item.match || normalized.startsWith(item.match)
         return (
           <a
             href={withBase(item.href)}
             aria-current={active ? 'page' : undefined}
             class:list={[
-              'flex items-center justify-between border-b border-rule py-3.5 text-sm',
+              'flex items-center justify-between rounded-2xl px-4 py-3.5 text-sm transition-colors hover:bg-paper-alt',
               active ? 'font-semibold text-accent-dark' : 'text-ink-soft',
+              i !== navItems.length - 1 && 'border-b border-rule/70',
             ]}
           >
-            {item.label}
+            <span class="flex items-baseline gap-2">
+              {item.label}
+              <span class="serif-en text-xs text-ink-muted opacity-70">{item.labelEn}</span>
+            </span>
             <span aria-hidden="true" class="font-mono text-xs text-ink-muted">
               {active ? '●' : '↗'}
             </span>
@@ -151,7 +159,7 @@ const switchUrl = getLocaleSwitchUrl(Astro.url.pathname, targetLang)
       <a
         href={withBase(PROFILE.cvPath)}
         download="Ibrahim_Khaled_CV.pdf"
-        class="btn-primary mt-4 text-center"
+        class="btn-primary mt-3 w-full text-center"
       >
         {lang === 'en' ? 'Download CV (PDF)' : 'تحميل السيرة الذاتية (PDF)'}
       </a>
@@ -159,14 +167,89 @@ const switchUrl = getLocaleSwitchUrl(Astro.url.pathname, targetLang)
   </nav>
 </header>
 
+<style>
+  .site-head {
+    background: color-mix(in srgb, var(--color-paper) 86%, transparent);
+    -webkit-backdrop-filter: blur(18px) saturate(1.3);
+    backdrop-filter: blur(18px) saturate(1.3);
+    transition: background 0.35s, box-shadow 0.35s;
+  }
+
+  .site-head::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    height: 1px;
+    background: color-mix(in srgb, var(--color-ink) 10%, transparent);
+    opacity: 0;
+    transition: opacity 0.35s;
+  }
+
+  .site-head.is-scrolled { background: color-mix(in srgb, var(--color-paper) 94%, transparent); }
+  .site-head.is-scrolled::after { opacity: 1; }
+
+  .brand-mark {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--color-gold);
+    color: var(--color-ink);
+    font-family: var(--font-display-ar);
+    font-size: 20px;
+    font-weight: 800;
+    line-height: 1;
+    transform: rotate(-8deg);
+    box-shadow: inset 0 -3px 0 rgba(30, 24, 18, 0.08);
+    transition: transform 0.4s cubic-bezier(0.2, 0.75, 0.25, 1);
+  }
+
+  :global(html[dir='ltr']) .brand-mark { font-family: var(--font-display); }
+
+  .group:hover .brand-mark { transform: rotate(6deg) scale(1.05); }
+
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    height: 1.5px;
+    background: var(--color-accent-dark);
+    transform: scaleX(0);
+    transform-origin: var(--nav-origin, right);
+    transition: transform 0.35s cubic-bezier(0.2, 0.75, 0.25, 1);
+  }
+
+  :global(html[dir='ltr']) .nav-link { --nav-origin: left; }
+
+  .nav-link:hover::after,
+  .nav-link.is-active::after { transform: scaleX(1); }
+
+  .nav-link.is-active { color: var(--color-accent-dark); }
+</style>
+
 <script is:inline>
   (() => {
+    const head = document.getElementById('site-head')
+    if (head) {
+      const onScroll = () => head.classList.toggle('is-scrolled', window.scrollY > 24)
+      onScroll()
+      window.addEventListener('scroll', onScroll, { passive: true })
+    }
+
     const btn = document.getElementById('mobile-nav-toggle')
     const panel = document.getElementById('mobile-nav-panel')
     if (!btn || !panel) return
-    btn.addEventListener('click', () => {
-      const open = panel.classList.toggle('hidden') === false
+    const setOpen = (open) => {
+      panel.classList.toggle('hidden', !open)
       btn.setAttribute('aria-expanded', String(open))
+    }
+    btn.addEventListener('click', () => setOpen(panel.classList.contains('hidden')))
+    panel.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setOpen(false)))
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') setOpen(false)
     })
   })()
 </script>

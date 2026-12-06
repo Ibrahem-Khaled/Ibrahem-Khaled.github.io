@@ -15,6 +15,7 @@ export default defineConfig({
     mdx(),
     react(),
     sitemap({
+      filter: (page) => !page.includes('/404'),
       i18n: {
         defaultLocale: 'en',
         locales: {
